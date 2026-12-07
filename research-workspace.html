@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="./a11y.css">
 <style>
 :root{color-scheme:dark;font-family:system-ui,Arial,sans-serif;background:#0b151e;color:#e5eef4}
-*{box-sizing:border-box}body{margin:0;line-height:1.55}a{color:#91d8e6}header{background:#152936;padding:1rem max(1rem,4vw);display:flex;gap:1rem;flex-wrap:wrap}
+*{box-sizing:border-box}body{margin:0;line-height:1.55}a{color:#91d8e6}header{background:#152936;padding:1rem max(1rem,4vw);display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}.brand{color:inherit;text-decoration:none;font-weight:800;letter-spacing:.13em}nav{display:flex;gap:.35rem;flex-wrap:wrap;font-size:.9rem}nav a{padding:.55rem .7rem;text-decoration:none;border-radius:6px}nav a:hover,nav a[aria-current="page"]{background:#234052;color:#fff}
 main{max-width:1140px;margin:1.6rem auto;padding:1rem}h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:.4rem 0}
 h2{font-size:1.2rem}h3{font-size:1.04rem;margin:.2rem 0}.muted{color:#b6cbd6}
 .panel{border:1px solid #37546a;background:#142736;border-radius:10px;padding:1rem;margin:1rem 0}
@@ -16,13 +16,14 @@ input:not([type=file]):not([type=checkbox]),select{min-width:200px}textarea{disp
 button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
 button:hover:not(:disabled){background:#285067}.card{padding:.8rem;border:1px solid #435e71;border-radius:8px;margin:.5rem 0}
 small{color:#c2d3db}.danger{border-color:#b16b6b}[hidden]{display:none!important}:focus-visible{outline:3px solid #9ee7f6;outline-offset:2px}
+main>p{max-width:49rem}.privacy-note{font-size:.88rem;color:#b6cbd6}details.panel>summary{cursor:pointer;font-weight:700}.tool-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.6rem 1.5rem;padding-left:1.2rem}
 @media print{header,.no-print,#signin,.panel:first-of-type{display:none}body,main,.panel{background:white;color:#111;border:0}}
 </style></head><body>
 <a href="#main" class="skip-link">Skip to workspace</a>
-<header><a href="./index.html">KATOPTRON</a><a href="./agency-xray.html">Agency X-Ray</a><a href="./government-watch.html">Government Watch</a><a href="./government-evidence.html">Public original evidence</a><a href="./surveillance-changes.html">Contract and policy comparisons</a><a href="./pilot-dossiers.html">Original-source starting dossiers</a><a href="./professional-intelligence.html">Professional intelligence</a><a href="./research-plans.html">Professional pilot plans</a></header>
-<main id="main"><h1>Private research workspace</h1>
-<p class="muted">Save agency investigations, track records requests and due dates, attach government responses, collaborate by expiring invite links, and export case files. Public source evidence stays freely available. Workspace notes and attachments are private and require an authenticated account.</p>
-<p class="panel">Do not upload individual license-plate reads, private vehicle locations, driver data, account passwords or unredacted sensitive law-enforcement records. A government publication is not proof of current device operation or legal compliance.</p>
+<header><a class="brand" href="./index.html">KATOPTRON</a><nav aria-label="Main navigation"><a href="./index.html">Map</a><a href="./agency-xray.html">Agencies</a><a href="./records.html#transparency">Transparency</a><a href="./research-workspace.html" aria-current="page">Research</a></nav></header>
+<main id="main" tabindex="-1"><h1>Private research workspace</h1>
+<p class="muted">Keep agency research, records requests and received documents together. Sign in to save a private case or work with a team. <a href="./records.html">Public evidence is available without an account</a>.</p>
+<p class="privacy-note">Keep personal plate reads, vehicle locations, driver data, passwords and unredacted sensitive records out of uploads. A published document alone does not establish current operations or legal compliance.</p>
 <div id="status" role="status" aria-live="polite">Checking your account…</div>
 <section class="panel no-print" id="signin">
 <h2>Sign in to your Katoptron account</h2>
@@ -128,6 +129,14 @@ small{color:#c2d3db}.danger{border-color:#b16b6b}[hidden]{display:none!important
 <div id="files"></div>
 </section>
 </section>
+<details class="panel no-print"><summary>More research tools</summary><ul class="tool-links">
+<li><a href="./government-watch.html">Government Watch</a></li>
+<li><a href="./government-evidence.html">Government source evidence</a></li>
+<li><a href="./surveillance-changes.html">Contract and policy comparisons</a></li>
+<li><a href="./pilot-dossiers.html">Starting dossiers</a></li>
+<li><a href="./professional-intelligence.html">Professional intelligence</a></li>
+<li><a href="./research-plans.html">Research plans</a></li>
+</ul></details>
 </main>
 <script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>

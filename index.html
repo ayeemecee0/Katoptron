@@ -2,124 +2,111 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Katoptron | Nationwide Flock camera transparency</title>
-<meta name="description" content="Explore nationwide OpenStreetMap community-reported Flock locations alongside independently government-verified camera points, with separate evidence tiers and hypothetical route simulation.">
+<title>Katoptron | See the evidence. See the gaps.</title>
+<meta name="description" content="Explore reported surveillance camera locations, inspect government evidence, and see where requested records are still missing or access is limited.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="./map.css">
 <link rel="stylesheet" href="./a11y.css"></head>
-<body><a class="skip-link" href="#main-content">Skip to main content</a>
+<body class="map-home"><a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="masthead">
  <a class="brand" href="./index.html">
    <span class="logo-mark" aria-hidden="true">◈</span>
-   <span><strong>KATOPTRON</strong><small>ΚΑΤΟΠΤΡΟΝ · Surveillance transparency</small></span>
+   <span><strong>KATOPTRON</strong><small>Government surveillance, made visible</small></span>
  </a>
  <nav aria-label="Main navigation">
-    <a class="current" href="./index.html">CAMERA MAP</a>
-    <a href="./agency-xray.html">AGENCY X-RAY</a>
-    <a href="./professional-intelligence.html">INVESTIGATE</a>
-    <a href="./research-workspace.html">PRIVATE CASES</a>
-    <a href="./government-watch.html">GOVERNMENT WATCH</a>
-    <a href="./submit.html">REPORT CAMERA</a>
-    <a href="#research-library">MORE EVIDENCE TOOLS</a>
+    <a class="current" aria-current="page" href="./index.html">Map</a>
+    <a href="./agency-xray.html">Agencies</a>
+    <a href="./records.html#transparency">Transparency</a>
+    <a href="./research-workspace.html">Research</a>
   </nav>
- <span class="phase">PUBLIC BETA · EVIDENCE FIRST</span>
+ <span class="phase">PUBLIC BETA</span>
 </header>
 <main id="main-content" class="workspace" tabindex="-1">
- <aside class="sidebar">
-  <div class="sidebar-top"><span class="eyebrow">NATIONWIDE COMMUNITY CAMERA MAP</span><h1>Explore reported cameras.<br><em>Inspect verified evidence.</em></h1>
-  <p>This map opens with nationwide <strong>OpenStreetMap community-reported Flock camera observations</strong>. A separately marked government-source GIS layer shows mapped camera positions with independently authenticated official evidence. Live Oak, Texas, includes city-police-linked LPR positions without individual Flock manufacturer confirmation. Neither layer proves a camera is currently active. Areas without mapped observations have unknown coverage, not guaranteed absence of surveillance.</p>
-  <p class="micro">At every zoom level, pink dots are original OpenStreetMap-reported coordinates, not coarse reporting circles. The points themselves remain unverified. <a href="./community-map.html">Explore community source quality and coordinate overlaps</a>.</p>
-  <p class="micro"><strong>NEW:</strong> <a href="./agency-xray.html">Investigate an agency</a> · <a href="./agency-audit.html">Generate a source-backed accountability audit</a> · <a href="./government-watch.html">Follow local government evidence</a> · <a href="./sharing-explorer.html">Review documented access and sharing</a>. These agency-level facts never manufacture camera positions.</p>
-  <p class="micro">Flock publishes separate dated agency camera totals, retention and usage statistics. <a href="./portals.html">Explore original Flock transparency reports →</a> These figures do not create camera pins.</p><a class="mobile-map-link" href="#map">Jump to live camera map ↓</a></div>
-  <section class="sidebar-section" id="research-library" aria-label="Specialized evidence and research tools">
-   <details><summary>Specialized research tools and historical evidence</summary>
-   <p class="micro">Existing specialist pages are preserved for citations and ongoing investigations. For a new investigation use <a href="./professional-intelligence.html">Professional Intelligence</a> and <a href="./research-workspace.html">Private Cases</a>.</p>
-   <ul class="program-list">
-     <li><a href="./community-map.html">COMMUNITY DATA EXPLORER</a></li>
-     <li><a href="./nearby.html">POSSIBLE CAMERA OVERLAPS</a></li>
-     <li><a href="./records.html">GOVERNMENT RECORDS</a></li>
-     <li><a href="./portals.html">FLOCK DISCLOSURES</a></li>
-     <li><a href="./accountability.html">ACCOUNTABILITY</a></li>
-     <li><a href="./agency-intelligence-hub.html">AGENCY INTELLIGENCE</a></li>
-     <li><a href="./pilot-research.html">RESEARCH STARTER</a></li>
-     <li><a href="./pilot-dossiers.html">START WITH SOURCED RESEARCH</a></li>
-     <li><a href="./research-plans.html">PROFESSIONAL PILOT</a></li>
-     <li><a href="./nationwide-policy.html">NATIONWIDE POLICY EVIDENCE</a></li>
-     <li><a href="./nationwide-source-monitor.html">50-STATE SOURCE MONITOR</a></li>
-     <li><a href="./nationwide-research-leads.html">REVIEWED ORIGINAL LEADS</a></li>
-     <li><a href="./nationwide-document-review.html">EVIDENCE AUDIT</a></li>
-     <li><a href="./agency-evidence-conversion.html">ORIGINAL AGENCY EVIDENCE</a></li>
-     <li><a href="./new-state-policy-originals.html">PAGE-REVIEWED ORIGINAL POLICIES</a></li>
-     <li><a href="./agency-audit.html">ACCOUNTABILITY AUDIT</a></li>
-     <li><a href="./mn-alpr-audits.html">OFFICIAL ALPR AUDITS</a></li>
-     <li><a href="./original-acquisition.html">ORIGINAL SOURCE COVERAGE</a></li>
-     <li><a href="./sharing-explorer.html">ACCESS & SHARING</a></li>
-     <li><a href="./analytics.html">ANALYTICS</a></li>
-     <li><a href="./research-acquisition.html">HISTORICAL ACQUISITION LEDGER</a></li>
-   </ul>
+ <div class="sidebar">
+  <div class="sidebar-top">
+   <span class="eyebrow">SURVEILLANCE TRANSPARENCY</span>
+   <h1>See the evidence.<br><em>See the gaps.</em></h1>
+   <p class="map-intro">Explore reported Flock camera locations and the records behind them.</p>
+   <form id="mapSearchForm" class="map-search">
+    <label for="mapSearch">Find a place</label>
+    <div class="search-row"><input id="mapSearch" maxlength="160" autocomplete="off" placeholder="City, address, or coordinates" required><button type="submit">Find</button></div>
+   </form>
+   <p id="mapSearchStatus" class="micro" role="status">Search a US city or address to explore the map.</p>
+   <div class="transparency-callout">
+    <strong>An empty map is not an answer.</strong>
+    <p>Missing records leave unknown coverage. See what agencies have shared, what is still requested, and where access is limited.</p>
+    <a href="./records.html#transparency">See the transparency gaps <span aria-hidden="true">→</span></a>
+   </div>
+   <a class="mobile-map-link" href="#map">View the map ↓</a>
+  </div>
+  <section class="sidebar-section map-layers" aria-labelledby="coverage-heading">
+   <div class="section-heading"><h2 id="coverage-heading">On the map</h2><span id="coverageSpinner" class="muted tiny" role="status">Loading…</span></div>
+   <label class="toggle layer-choice"><input id="showCommunity" type="checkbox" checked><span class="dot community"></span><span><strong>Community reports</strong><small>OpenStreetMap · unverified locations</small></span><span class="layer-count" id="nationalCommunityCount" aria-label="Nationwide community reports">—</span></label>
+   <label class="toggle layer-choice"><input id="showExact" type="checkbox" checked><span class="dot exact"></span><span><strong>Government records</strong><small>Locations published in reviewed GIS sources</small></span><span class="layer-count" id="nationalVerifiedCount" aria-label="Nationwide government source-mapped positions">—</span></label>
+   <p class="micro layer-note">Nationwide source counts can overlap. Neither layer proves a camera is active.</p>
+   <p class="micro" id="coverageStatus" role="status">Loading government-source locations…</p>
+  </section>
+  <section class="sidebar-section tool-section">
+   <details id="mapOptions" class="tool-details">
+    <summary>Filters and other map layers</summary>
+    <div class="details-body">
+     <label for="jurisdictionFilter" class="field-label">Government jurisdictions</label>
+     <select id="jurisdictionFilter"><option value="">All in current map view</option></select>
+     <label for="cameraTextFilter" class="field-label">Record labels</label>
+     <input id="cameraTextFilter" type="search" placeholder="Filter sourced entries" maxlength="100" autocomplete="off">
+     <p id="filterStatus" class="micro" role="status">Showing all source-backed map records.</p>
+     <label class="toggle"><input id="showApprox" type="checkbox" checked><span class="dot approx"></span><span>Government-documented approximate areas</span></label>
+     <p class="micro">Only areas supported by independent source geometry. These are not individual camera positions.</p>
+     <label class="toggle"><input id="showAttributed" type="checkbox" checked><span class="dot attributed"></span><span>City-associated GIS observations</span></label>
+     <p class="micro">Unconfirmed installations, separate from verified GIS and route simulation. Displayed: <strong id="attributedCount">0</strong>.</p>
+     <label class="toggle"><input id="showProvisional" type="checkbox"><span class="dot provisional"></span><span>Independently corroborated, provisional</span></label>
+     <p class="micro">Not government verified. Off by default and excluded from the official simulation. Unreviewed submissions stay private.</p>
+     <h3 class="field-label">Explore a documented location</h3>
+     <div class="location-shortcuts">
+      <button class="text-button" id="viewPilot" type="button">Explore Monroe, WA →</button>
+      <button class="text-button" id="viewColorado" type="button">Explore El Paso County, CO →</button>
+      <button class="text-button" id="viewPeoria" type="button">Explore Peoria, AZ →</button>
+      <button class="text-button" id="viewLawrenceville" type="button">Explore Lawrenceville, GA →</button>
+      <button class="text-button" id="viewWebster" type="button">Explore Webster, TX →</button>
+      <button class="text-button" id="viewNewportBeach" type="button">Explore Newport Beach, CA →</button>
+     </div>
+    </div>
    </details>
   </section>
-  <section class="sidebar-section" aria-labelledby="coverage-heading">
-    <div class="section-heading"><h2 id="coverage-heading">Map evidence layers</h2><span id="coverageSpinner" class="muted tiny">Loading…</span></div>
-    <div class="stats"><div><strong id="exactCount">—</strong><span>Exact camera pins in view</span></div><div><strong id="areaCount">—</strong><span>Approximate areas in view</span></div><div><strong id="provisionalCount">—</strong><span>Provisional points shown</span></div></div>
-    <div class="stats" aria-label="Nationwide Flock location counts by evidence category">
-      <div><strong id="nationalCommunityCount">—</strong><span>OpenStreetMap community-reported Flock locations</span></div>
-      <div><strong id="nationalVerifiedCount">—</strong><span>Government source-mapped camera positions</span></div>
-    </div>
-    <p id="nationalCommunityStatus" class="micro" role="status">Loading separately sourced nationwide community data…</p>
-    <p id="nationalCommunityQuality" class="micro" role="status">Loading OSM coordinate overlap and edit-freshness measurements…</p>
-    <p class="micro">These evidence categories overlap. They are not an additive total of unique or currently active cameras.</p>
-    <p id="nationalStats" class="micro" role="status">Loading national published evidence totals…</p>
-    <details class="state-evidence-index">
+  <section class="sidebar-section tool-section">
+   <details id="mapEvidenceDetails" class="tool-details">
+    <summary>Source details and coverage</summary>
+    <div class="details-body">
+     <div class="stats"><div><strong id="exactCount">—</strong><span>Exact source pins in view</span></div><div><strong id="areaCount">—</strong><span>Approximate areas in view</span></div><div><strong id="provisionalCount">—</strong><span>Provisional points shown</span></div></div>
+     <p id="nationalCommunityStatus" class="micro" role="status">Loading nationwide community data…</p>
+     <p id="communityOverlayStatus" class="micro" role="status" aria-live="polite">Loading original OSM coordinate dots at every zoom.</p>
+     <p id="nationalCommunityQuality" class="micro" role="status">Loading coordinate overlap and source-age measurements…</p>
+     <p class="micro">Pink dots use original OpenStreetMap coordinates. They are community observations, not verified installations. <a href="./community-map.html">Inspect community data quality</a>.</p>
+     <p class="micro"><strong>Government source-mapped camera positions:</strong> hardware status may be unknown. Live Oak, Texas, includes city-police-linked LPR positions without individual Flock manufacturer confirmation.</p>
+     <p class="micro">Teal government pins have a source check within 72 hours. Amber pins have an overdue or unavailable check. Neither color confirms current operation.</p>
+     <p id="nationalStats" class="micro" role="status">Loading national evidence totals…</p>
+     <details class="state-evidence-index secondary-details">
       <summary>Published evidence by state</summary>
-      <p class="micro">States appear when Katoptron has verified GIS coordinates, dated original-government Flock programs, or dated Flock Safety vendor disclosures. Government and vendor reports without individually source-verified coordinates do NOT create camera pins. Missing states remain UNKNOWN, not camera-free.</p>
+      <p class="micro">Includes source-mapped locations, dated government program records, and vendor disclosures. Missing states remain unknown. Agency totals without coordinates do not create map pins.</p>
       <ul id="stateEvidenceList" class="program-list" aria-live="polite"></ul>
-      <p id="stateEvidenceStatus" class="micro" role="status">Retrieving verified state evidence…</p>
-    </details>
-    <form id="mapSearchForm" class="map-search">
-      <label for="mapSearch">FIND A US PLACE</label>
-      <div class="search-row"><input id="mapSearch" maxlength="160" autocomplete="off" placeholder="City, address, or lat,lon" required><button type="submit">Find</button></div>
-    </form>
-    <p id="mapSearchStatus" class="micro" role="status">Search changes the map view, not the route simulator.</p>
-    <label for="jurisdictionFilter" class="field-label">FILTER VERIFIED JURISDICTIONS</label>
-    <select id="jurisdictionFilter"><option value="">All in current map view</option></select>
-    <label for="cameraTextFilter" class="field-label">FILTER RECORD LABELS</label>
-    <input id="cameraTextFilter" type="search" placeholder="Filter sourced entries" maxlength="100" autocomplete="off">
-    <p id="filterStatus" class="micro" role="status">Showing all source-backed map records.</p>
-    <label class="toggle"><input id="showCommunity" type="checkbox" checked><span class="dot community"></span> <strong>Nationwide community-reported locations</strong> (OSM)</label>
-    <p id="communityOverlayStatus" class="micro" role="status" aria-live="polite">Loading original OSM community coordinate dots at every zoom. Each pink dot is an unverified reported position, not a government-verified installation.</p>
-    <label class="toggle"><input id="showExact" type="checkbox" checked><span class="dot exact"></span> <strong>Government source-mapped camera positions</strong> (reviewed GIS; hardware status may be unknown)</label>
-    <p class="micro">Teal government pins: original GIS checked within 72 hours. Amber pins: check overdue or timestamp unavailable. All official points remain distinct from community reports and neither color proves a device is active.</p>
-    <label class="toggle"><input id="showApprox" type="checkbox" checked><span class="dot approx"></span> Government-documented approximate areas (where independently sourced)</label>
-    <p class="micro"><strong>Nationwide agency disclosure atlas:</strong> <a href="https://www.everythingisperfect.org/flock/portal" target="_blank" rel="noopener noreferrer">Explore independently mapped Flock transparency portals</a> (secondary research, September 2026 snapshot). These represent agencies or jurisdictions, not individual cameras; external source, not integrated hardware verification.</p>
-    <label class="toggle"><input id="showAttributed" type="checkbox" checked><span class="dot attributed"></span> Source-attributed GIS observations · unconfirmed installations</label>
-    <p class="micro">Pink outlined points come from independently linked municipal ArcGIS publishers, not individually approved or active Flock cameras. Source affiliation expires if not rechecked. Separate from verified GIS and the route simulation.</p>
-    <p class="micro">Source-attributed observations displayed: <strong id="attributedCount">0</strong></p>
-    <label class="toggle"><input id="showProvisional" type="checkbox"><span class="dot provisional"></span> Independently corroborated · provisional (not government-verified)</label>
-    <p class="micro">Provisional evidence remains off by default. Candidate submissions and unreviewed point inventories remain private; unverified locations do not enter the official route-simulation model.</p>
-    <p class="micro" id="coverageStatus" role="status">Loading verified location data from Supabase…</p>
-    <button class="text-button" id="viewPilot" type="button">Explore Monroe, WA verified cameras →</button><button class="text-button" id="viewColorado" type="button" style="margin-left:12px">Explore El Paso County, CO →</button><button class="text-button" id="viewPeoria" type="button" style="margin-left:12px">Explore Peoria, AZ →</button><button class="text-button" id="viewLawrenceville" type="button">Explore Lawrenceville, GA →</button><button class="text-button" id="viewWebster" type="button" style="margin-left:12px">Explore Webster, TX →</button><button class="text-button" id="viewNewportBeach" type="button" style="margin-left:12px">Explore Newport Beach, CA →</button>
+      <p id="stateEvidenceStatus" class="micro" role="status">Retrieving state evidence…</p>
+     </details>
+     <details class="secondary-details" aria-labelledby="published-document-evidence">
+      <summary id="published-document-evidence">Location documents and source limits</summary>
+      <p class="micro">Original government maps and ward-level distribution records are document links only. Device totals do not create camera pins, detection events, or route coverage estimates.</p>
+      <p class="micro"><a href="./agency-evidence-conversion.html#governmentMaps">Read original city maps and distribution records</a> · <a href="./agency-evidence-conversion.html">Review agency-source statements</a></p>
+      <p class="micro"><a href="./portals.html">Flock's own disclosures</a> contain dated vendor-reported camera totals, retention, and usage. They remain separate from individually mapped locations.</p>
+      <p class="micro"><a href="https://www.everythingisperfect.org/flock/portal" target="_blank" rel="noopener noreferrer">External agency disclosure atlas</a>: secondary research from September 2026. Agency locations are not individual camera positions.</p>
+     </details>
+    </div>
+   </details>
   </section>
-  <section class="sidebar-section" aria-labelledby="program-heading">
-    <div class="section-heading"><h2 id="program-heading">Documented Flock programs</h2><span class="stage">NO CAMERA PINS IMPLIED</span></div>
-    <p class="micro">These government disclosures describe Flock activity without independently verified individual camera coordinates. Historical or terminated programs are labeled by source date.</p>
-    <label for="programSearch" class="field-label">SEARCH DOCUMENTED JURISDICTIONS</label>
-    <input id="programSearch" type="search" maxlength="100" autocomplete="off" placeholder="City or state">
-    <ul id="programList" class="program-list" aria-live="polite"></ul>
-    <p id="programStatus" class="micro" role="status">Loading original government documentation…</p>
-  </section>
-  <section class="sidebar-section" aria-labelledby="agenda-map-heading">
-    <details>
-      <summary id="agenda-map-heading">Official Flock government proceedings</summary>
-      <p class="micro">Original council agenda mentions and proposed actions. These do NOT verify installation, camera coordinates, approval, or operation.</p>
-      <label for="agendaMapSearch" class="field-label">SEARCH VERIFIED PUBLIC PROCEEDINGS</label>
-      <input id="agendaMapSearch" type="search" maxlength="100" autocomplete="off" placeholder="Jurisdiction or agenda title">
-      <ul id="agendaMapList" class="program-list" aria-live="polite"></ul>
-      <p id="agendaMapStatus" class="micro" role="status">Loading public original-government proceedings…</p>
-    </details>
-  </section>
-  <section class="sidebar-section" aria-labelledby="route-heading">
-   <div class="section-heading"><h2 id="route-heading">Plan a route</h2><span class="stage">01 / SIMULATE</span></div>
+  <section class="sidebar-section tool-section">
+   <details id="routeTools" class="tool-details">
+    <summary>Compare a route</summary>
+    <div class="details-body">
+
+   <div class="section-heading"><h2 id="route-heading">Compare a route</h2></div>
    <form id="routeForm">
      <label for="from">START LOCATION</label><input id="from" name="from" autocomplete="street-address" maxlength="160" placeholder="City, address, or lat,lon" required>
      <label for="fromMatch" class="geocode-choice" id="fromMatchLabel">CHOOSE START MATCH
@@ -137,20 +124,22 @@
    <p class="micro" id="routeChoiceStatus" role="status">Driving alternatives will appear after planning a route.</p>
    <section class="route-compare" aria-labelledby="comparisonHeading">
      <h3 id="comparisonHeading">Compare published camera evidence</h3>
-     <p id="comparisonStatus" class="micro" role="status">Plan a route to compare independently checked alternatives. Camera inventory remains incomplete.</p>
+     <p id="comparisonStatus" class="micro" role="status">Compare the published locations near alternative driving routes. Camera inventory remains incomplete.</p>
      <label class="toggle"><input id="compareCommunityRoute" type="checkbox"><span class="dot community"></span> Also compare community-reported locations along routes</label>
-     <p id="communityRouteStatus" class="micro" role="status">Optional comparison. OSM observations are not confirmed active cameras, do not enter the official simulation, and are never added to government-verified counts.</p>
+     <p id="communityRouteStatus" class="micro" role="status">Community observations remain separate from official counts and the simulation.</p>
      <ol id="routeComparisonList" aria-label="Driving-route evidence comparison"></ol>
-     <p class="micro">Each route is independently searched across its full corridor. Counts describe documented points within 120 meters of the road, not read range, detection likelihood, active cameras, or surveillance-free travel.</p>
+     <p class="micro">Counts describe documented points within 120 meters of a road. They do not predict detection or a surveillance-free route.</p>
    </section>
    <p id="geoapifyAttribution" class="micro" hidden>Routing and geocoding <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Powered by Geoapify</a>. Map and road data © OpenStreetMap contributors.</p>
    <p id="providerStatus" class="micro" role="status">Provider health is being checked. A failed route does not indicate absent cameras.</p>
+   <details class="secondary-details"><summary>Routing service and privacy</summary>
    <p id="providerHealthPublic" class="micro" role="status">Last fixed public routing and geocoding health check: loading…</p>
    <p class="micro">The scheduled monitor uses a fixed public test route, not your journey. Its results do not reveal account-wide Geoapify credits, guarantee current uptime, or track user routes.</p>
    <p class="micro">Addresses are sent directly from your browser to external geocoding and routing services with no referrer or cookies. Katoptron does not store them. Failed requests never imply a surveillance-free route.</p>
-  </section>
-  <section class="sidebar-section simulation-section" aria-labelledby="simulation-heading">
-    <div class="section-heading"><h2 id="simulation-heading">Simulation controls</h2><span class="stage">02 / REPLAY</span></div>
+   </details>
+     <section class="simulation-section">
+
+    <div class="section-heading"><h2 id="simulation-heading">Replay this route</h2></div>
     <label class="toggle"><input id="hypothetical" type="checkbox"><span class="dot hypothetical"></span> Show separate hypothetical sample observations</label>
     <p class="micro">Off by default. When enabled, fictional observations appear only during route simulation, not as verified cameras.</p>
     <div class="row-controls">
@@ -161,35 +150,92 @@
     <div class="mini-stat"><span>Nearby verified points</span><strong id="nearbyCount">—</strong></div>
     <div class="mini-stat"><span>Synthetic observations</span><strong id="observationCount">—</strong></div>
     <p id="routeStatus" class="micro" role="status">Enter two locations to begin. Simulated encounters are not real Flock observations.</p>
+     </section>
+    </div>
+   </details>
   </section>
- </aside>
+  <section class="sidebar-section tool-section">
+   <details id="programDetails" class="tool-details">
+    <summary>Programs and government proceedings</summary>
+    <div class="details-body">
+     <h2 id="program-heading">Documented Flock programs</h2>
+     <p class="micro">Government disclosures without individually verified camera coordinates. Historical and terminated programs keep their source dates.</p>
+     <label for="programSearch" class="field-label">Search jurisdictions</label>
+     <input id="programSearch" type="search" maxlength="100" autocomplete="off" placeholder="City or state">
+     <ul id="programList" class="program-list" aria-live="polite"></ul>
+     <p id="programStatus" class="micro" role="status">Loading government documentation…</p>
+     <details class="secondary-details">
+      <summary id="agenda-map-heading">Official Flock government proceedings</summary>
+      <p class="micro">Council agenda mentions and proposed actions do not establish approval, installation, coordinates, or operation.</p>
+      <label for="agendaMapSearch" class="field-label">Search proceedings</label>
+      <input id="agendaMapSearch" type="search" maxlength="100" autocomplete="off" placeholder="Jurisdiction or agenda title">
+      <ul id="agendaMapList" class="program-list" aria-live="polite"></ul>
+      <p id="agendaMapStatus" class="micro" role="status">Loading government proceedings…</p>
+     </details>
+    </div>
+   </details>
+  </section>
+  <section class="sidebar-section tool-section" id="research-library" aria-label="Specialized evidence and research tools">
+   <details class="tool-details">
+    <summary>More tools and historical evidence</summary>
+    <div class="details-body">
+     <p class="micro">Specialist tools and source archives remain available here. Start a new investigation in <a href="./research-workspace.html">Research</a>.</p>
+     <ul class="program-list specialist-links">
+     <li><a href="./professional-intelligence.html">Find research leads</a></li>
+     <li><a href="./government-watch.html">Watch government updates</a></li>
+     <li><a href="./submit.html">Report a camera</a></li>
+     <li><a href="./community-map.html">Community data explorer</a></li>
+     <li><a href="./nearby.html">Possible camera overlaps</a></li>
+     <li><a href="./records.html">Government records</a></li>
+     <li><a href="./portals.html">Flock disclosures</a></li>
+     <li><a href="./accountability.html">Accountability</a></li>
+     <li><a href="./agency-intelligence-hub.html">Agency intelligence</a></li>
+     <li><a href="./pilot-research.html">Research starter</a></li>
+     <li><a href="./pilot-dossiers.html">Start with sourced research</a></li>
+     <li><a href="./research-plans.html">Professional pilot</a></li>
+     <li><a href="./nationwide-policy.html">Nationwide policy evidence</a></li>
+     <li><a href="./nationwide-source-monitor.html">50-state source monitor</a></li>
+     <li><a href="./nationwide-research-leads.html">Reviewed original leads</a></li>
+     <li><a href="./nationwide-document-review.html">Evidence audit</a></li>
+     <li><a href="./agency-evidence-conversion.html">Original agency evidence</a></li>
+     <li><a href="./new-state-policy-originals.html">Page-reviewed original policies</a></li>
+     <li><a href="./agency-audit.html">Accountability audit</a></li>
+     <li><a href="./mn-alpr-audits.html">Official ALPR audits</a></li>
+     <li><a href="./original-acquisition.html">Original source coverage</a></li>
+     <li><a href="./sharing-explorer.html">Access & sharing</a></li>
+     <li><a href="./analytics.html">Analytics</a></li>
+     <li><a href="./research-acquisition.html">Historical acquisition ledger</a></li>
+     </ul>
+    </div>
+   </details>
+  </section>
+ </div>
  <section class="map-panel" aria-label="Nationwide Flock camera map">
    <div class="map-toolbar">
-      <div><strong>UNITED STATES · COMMUNITY MAP + OFFICIAL EVIDENCE</strong><small id="mapLabel">Nationwide OSM reporting density · Official GIS shown separately · Coverage incomplete</small></div>
-      <div class="map-actions"><button id="national" type="button">⌖ Nationwide</button><a href="./records.html">View source records ↗</a></div>
+      <div><strong>Nationwide camera map</strong><small id="mapLabel">Community reports and government records · Coverage is incomplete</small></div>
+      <div class="map-actions"><button id="national" type="button">⌖ Nationwide</button><a href="./records.html">Source records ↗</a></div>
    </div>
-   <p id="mapKeyboardHelp" class="micro">Map keyboard controls: Tab to focus, arrow keys to pan, and + / − to zoom. Camera evidence and source records are also available in the accessible list and government records page.</p>
+   <p id="mapKeyboardHelp" class="map-keyboard-help">Tab to the map; arrow keys pan, + / − zoom. <a href="./records.html">Read source records without the map</a>.</p>
    <div id="map" tabindex="0" role="application" aria-label="United States community-reported Flock map with a separate government-verified GIS layer and hypothetical route simulator" aria-describedby="mapKeyboardHelp"></div>
    <div class="legend" aria-label="Map legend">
-      <span><i class="legend-dot community"></i> Community observations / national density (unverified)</span>
-      <span><i class="legend-dot exact"></i> Government-verified location</span>
-      <span><i class="legend-dot attributed"></i> City-associated GIS observation (unconfirmed)</span>
-      <span><i class="legend-dot approx"></i> Government-source approximate area</span>
-      <span><i class="legend-dot provisional"></i> Corroborated · provisional</span>
-      <span><i class="legend-dot hypothetical"></i> Simulation only</span>
+      <span><i class="legend-dot community"></i> Community reports · unverified</span>
+      <span><i class="legend-dot exact"></i> Government-source location</span>
+      <details class="legend-more"><summary>Other symbols</summary>
+       <div>
+        <span><i class="legend-dot attributed"></i> City-associated GIS observation (unconfirmed)</span>
+        <span><i class="legend-dot approx"></i> Government-source approximate area</span>
+        <span><i class="legend-dot provisional"></i> Corroborated · provisional</span>
+        <span><i class="legend-dot hypothetical"></i> Simulation only</span>
+       </div>
+      </details>
    </div>
-   <div class="timeline">
-     <div class="timeline-heading"><div><span class="eyebrow">SURVEILLANCE REPLAY</span><h2>Observation timeline</h2></div><span id="timelineBadge">NO ROUTE YET</span></div>
+   <details class="timeline" id="routeTimeline">
+     <summary class="timeline-heading"><span>Route replay timeline</span><span id="timelineBadge">NO ROUTE YET</span></summary>
      <p id="timelineIntro">Route planning uses real street geometry when the external router is available. A modeled observation is an illustration, not a record retrieved from Flock.</p>
      <ol id="timelineEvents" aria-live="polite"></ol>
-   </div>
+   </details>
  </section>
 </main>
-<section aria-labelledby="published-document-evidence" style="margin:1.2rem max(1rem,3vw);padding:1rem;border:1px solid #627b85;border-radius:9px">
-<h2 id="published-document-evidence">Government location documents vs. simulated camera observations</h2>
-<p>Map points keep their existing distinct evidence classifications: government-source exact locations, provisional or community reports, and source-attributed observations. Original government diagrams and ward-level distribution records are <strong>document links only</strong> and do not create new camera pins, detection events, or route coverage estimates. Device totals alone cannot be placed on the map.</p>
-<p><a href="./agency-evidence-conversion.html#governmentMaps">Read original city maps and distribution records</a> · <a href="./agency-evidence-conversion.html">Compare 11 agency-source statements and check the evidence queue</a></p>
-</section>
 <footer><span>Katoptron · Flock Safety only · No actual plate lookups or tracking</span><span>Map data © OpenStreetMap contributors · Routing and search: Geoapify when configured; OSRM and Photon demos otherwise</span><a href="./methodology.html">Evidence methodology</a> · <a href="./privacy.html">Privacy</a> · <a href="https://github.com/ayeemecee0/Katoptron/issues/new?template=mvp_usability_feedback.yml" target="_blank" rel="noopener noreferrer">Give public beta feedback</a> · <a href="https://github.com/ayeemecee0/Katoptron/issues/new/choose" target="_blank" rel="noopener noreferrer">Request a public evidence correction</a></footer>
 <script src="./config.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -203,4 +249,5 @@
 <script src="./community-overlay.js"></script>
 <script src="./community-route.js"></script>
 <script src="./map.js"></script>
+<script src="./map-disclosure.js"></script>
 </body></html>

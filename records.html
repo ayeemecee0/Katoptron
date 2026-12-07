@@ -1,36 +1,78 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Katoptron | Verified public records</title>
-<style>
-:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#0a0d12;color:#e8edf4}*{box-sizing:border-box}body{margin:0}header{padding:24px max(20px,5vw);border-bottom:1px solid #344052}main{max-width:1100px;margin:auto;padding:26px 20px}a{color:#a9cfff}h1{letter-spacing:3px}p{line-height:1.6;color:#b9c6d7}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}input,select,button{background:#182330;color:#fff;border:1px solid #415166;border-radius:8px;padding:11px}input{flex:2;min-width:220px}select{flex:1;min-width:140px}button{cursor:pointer}.card{border:1px solid #344052;background:#111822;border-radius:12px;padding:18px;margin:12px 0}.meta{color:#a9b6c8;font-size:13px}.empty{border:1px dashed #516078;padding:22px;border-radius:10px}.pill{display:inline-block;border:1px solid #50637a;padding:4px 9px;border-radius:20px;font-size:12px;margin-bottom:10px}#status{min-height:25px}
-</style><link rel="stylesheet" href="./a11y.css"></head><body><a class="skip-link" href="#main-content">Skip to main content</a><header><a href="./index.html">← Simulator</a><h1>KATOPTRON</h1><p>Nationwide Flock Safety public records · Published and source-verified entries only</p></header>
-<main id="main-content" tabindex="-1"><p><a href="./analytics.html">Explore published evidence analytics →</a></p><p><a href="./accountability.html">Explore the nationwide government accountability directory →</a></p><p>This database distinguishes documented government actions from automatically verified <strong>legislative decision events</strong>, narrower <strong>official agenda mentions</strong>, and synthetic simulations. An agenda listing that names Flock Safety does <strong>not</strong> establish a signed contract, council approval, actual spending, or camera installation. It is not a national census.</p>
-<div class="toolbar"><input id="query" type="search" placeholder="Search agency, jurisdiction, or description" aria-label="Search records"><select id="kind" aria-label="Record type"><option value="all">All record types</option><option value="actions">Editorially verified actions</option><option value="decisions">Auto-verified legislative decisions</option><option value="contracts">Signed contracts (editorially verified)</option><option value="contractdocs">Original agreement PDFs (execution unverified)</option><option value="deployments">Deployments</option><option value="mentions">Official agenda mentions</option></select><button id="refresh">Refresh</button></div>
-<p id="status" role="status">Loading published records…</p><section id="results" aria-live="polite"></section>
-<p style="font-size:.85rem"><a href="https://github.com/ayeemecee0/Katoptron/issues/new/choose" target="_blank" rel="noopener noreferrer">Request a public evidence correction</a>. Public issues must not contain private identifying details.</p></main><script src="./config.js"></script><script>
+<meta name="referrer" content="no-referrer">
+<title>Katoptron | Government transparency</title>
+<meta name="description" content="See what government records reveal, what remains unknown, and the documented steps and restrictions involved in obtaining information about license-plate surveillance.">
+<link rel="stylesheet" href="./records.css"><link rel="stylesheet" href="./a11y.css"></head>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
+<header><a class="brand" href="./index.html">KATOPTRON</a><nav aria-label="Main navigation">
+<a href="./index.html">Map</a><a href="./agency-xray.html">Agencies</a><a href="./records.html#transparency" aria-current="page">Transparency</a><a href="./research-workspace.html">Research</a>
+</nav></header>
+<main id="main-content" tabindex="-1">
+<span class="eyebrow">Government transparency</span>
+<h1>What can the public actually verify?</h1>
+<p class="intro">Understanding surveillance depends on access to the records behind it. Katoptron shows what agencies disclose, what remains unknown, and the steps required to get an answer.</p>
+<div class="page-links"><a href="#transparency">Records requests &amp; access</a><a href="#published-records">Published government evidence</a></div>
+<section id="transparency" aria-labelledby="transparencyHeading">
+<h2 id="transparencyHeading">The information gap is part of the story.</h2>
+<div class="access-story"><p>A portal login, a protected response, a residency restriction, or a referral can leave a public question unanswered. Each entry below records the actual response and what it allows us to establish.</p><p><strong>A blank map means missing evidence, not the absence of surveillance.</strong> An inaccessible record does not, by itself, prove concealment or a legal violation.</p></div>
+<p id="transparencyDate" class="meta">Loading the latest reviewed correspondence…</p>
+<div class="transparency-stats" aria-label="Reviewed records request outcomes">
+<div><strong id="requestsReviewed">—</strong><span>Requests reviewed</span></div>
+<div><strong id="repliesReviewed">—</strong><span>Requests with a reviewed reply</span></div>
+<div><strong id="recordsReviewed">—</strong><span>Requests with records inspected</span></div>
+<div><strong id="accessBarriers">—</strong><span>Requests with documented access steps or restrictions</span></div>
+</div>
+<p id="transparencyScope" class="meta">Counts refer only to the requests reviewed here.</p>
+<div class="toolbar"><label for="requestSearch">Find an agency or topic<input id="requestSearch" type="search" maxlength="160" placeholder="Agency, state, policy, audits…"></label>
+<label for="requestFilter">Show<select id="requestFilter"><option value="all">All reviewed requests</option><option value="barriers">Access steps or restrictions</option><option value="waiting">Waiting / no later reply found</option><option value="records">Requested records inspected</option><option value="follow_up">Requester follow-up needed</option><option value="clarified">Agency says no responsive records</option></select></label></div>
+<p id="requestStatus" class="meta" role="status" aria-live="polite">Loading reviewed request outcomes…</p>
+<div id="transparencyRequests"></div>
+<details class="methodology-note"><summary>How to read these statuses</summary>
+<p><strong>Reply received</strong> means agency correspondence was examined. <strong>Records inspected</strong> means substantive material responsive to at least part of the request was accessed and reviewed. An acknowledgment, process letter, or notice that files are available is not a completed disclosure.</p>
+<p><strong>No later reply found</strong> describes the reviewed mailbox only. Records may exist in a separate portal. <strong>No responsive records</strong> is an agency statement about the requested material, not proof that a surveillance program does not exist. Calendar-day counts do not establish statutory deadlines.</p>
+<p>Each entry identifies its evidence and unresolved questions. Private correspondence is summarized with personal details and protected access links omitted. Publicly accessible original documents are linked when available. Request outcomes remain separate from verified cameras, contracts and government actions.</p>
+<p><a href="./data/government-request-outcomes.json">Download the reviewed public request data</a> · <a href="./research-acquisition.html">View the dated October 2026 research archive</a> · <a href="./methodology.html">Evidence methodology</a></p>
+</details>
+</section>
+<section id="published-records" aria-labelledby="publishedHeading">
+<h2 id="publishedHeading">Published government evidence</h2>
+<p class="section-intro">Search sourced actions, agreements and agenda entries. Each record states what it proves. An agenda mention or an unsigned agreement does not establish approval, payment or installation.</p>
+<div class="toolbar"><label for="query">Search evidence<input id="query" type="search" placeholder="Agency, jurisdiction, or description" aria-label="Search records"></label><label for="kind">Evidence type<select id="kind" aria-label="Record type"><option value="all">All record types</option><option value="actions">Reviewed government actions</option><option value="decisions">Recorded legislative decisions</option><option value="contracts">Verified signed contracts</option><option value="contractdocs">Agreement PDFs (execution unverified)</option><option value="deployments">Documented deployments</option><option value="mentions">Official agenda mentions</option></select></label><button id="refresh" type="button">Refresh evidence</button></div>
+<p id="status" role="status">Loading published records…</p><section id="results" aria-label="Matching government evidence"></section>
+<details class="methodology-note"><summary>More evidence tools</summary><p><a href="./accountability.html">Government accountability directory</a> · <a href="./analytics.html">Published evidence analytics</a> · <a href="./portals.html">Vendor disclosures</a> · <a href="./government-watch.html">Government Watch</a></p></details>
+</section>
+</main>
+<footer><span>Katoptron · Evidence for public accountability</span><a href="./methodology.html">Methodology</a><a href="./privacy.html">Privacy</a><a href="https://github.com/ayeemecee0/Katoptron/issues/new/choose" target="_blank" rel="noopener noreferrer">Suggest a correction</a></footer>
+<script src="./transparency.js"></script><script src="./transparency-app.js"></script>
+<script src="./config.js"></script><script>
 'use strict';
 const cfg=window.KATOPTRON_CONFIG;
 const $=id=>document.getElementById(id);
 const cache=[];
-let agendaFeedWarning='';
+let publishedFeedWarnings=[];
+let publishedState='loading',feedLimitReached=false;
 function textNode(tag,value,cls){const el=document.createElement(tag);el.textContent=value==null?'':String(value);if(cls)el.className=cls;return el;}
 function safeLink(url){try{const u=new URL(url);return u.protocol==='https:'?u.href:null;}catch{return null;}}
 async function read(table){
   const url=cfg.supabaseUrl+'/rest/v1/'+table+'?select=*&limit=500';
   const res=await fetch(url,{headers:{apikey:cfg.supabasePublishableKey,Authorization:'Bearer '+cfg.supabasePublishableKey}});
   if(!res.ok)throw new Error(table+': '+res.status+' '+(await res.text()).slice(0,200));
-  return await res.json();
+  const rows=await res.json();
+  if(rows.length>=500)feedLimitReached=true;
+  return rows;
 }
 async function load(){
-  agendaFeedWarning='';
+  publishedFeedWarnings=[];
+  publishedState='loading';feedLimitReached=false;cache.length=0;$('results').replaceChildren();
   $('status').textContent='Loading published records…';
   try{
     if(!cfg?.supabaseUrl||!cfg?.supabasePublishableKey)throw new Error('Missing public Supabase configuration');
     const [actions,contracts,deployments,mentions,decisions,contractdocs,sources,agencies,people,jurisdictions]=await Promise.all([
       read('published_actions'),read('published_contracts'),read('published_deployments'),
-      read('verified_flock_agenda_mentions').catch(err=>{agendaFeedWarning=err.message;return [];}),
-      read('verified_flock_legislative_decisions').catch(err=>{agendaFeedWarning=err.message;return [];}),
-      read('official_flock_contract_documents').catch(err=>{agendaFeedWarning=err.message;return [];}),
+      read('verified_flock_agenda_mentions').catch(()=>{publishedFeedWarnings.push('agenda mentions');return [];}),
+      read('verified_flock_legislative_decisions').catch(()=>{publishedFeedWarnings.push('legislative decisions');return [];}),
+      read('official_flock_contract_documents').catch(()=>{publishedFeedWarnings.push('agreement documents');return [];}),
       read('sources'),read('agencies'),read('people'),read('jurisdictions')
     ]);
     const sourceMap=new Map(sources.map(x=>[x.id,x]));
@@ -79,19 +121,21 @@ async function load(){
         details:['Official PDF',item.pdf_pages+' pages','SHA-256: '+item.pdf_sha256.slice(0,16)+'…','Execution not verified'].join(' · '),
         source:item.document_url,sourceTitle:'View original government PDF'});
     }
-    render();
-  }catch(err){$('status').textContent='Unable to load records: '+err.message;$('results').replaceChildren();}
+    publishedState='ready';render();
+  }catch(err){publishedState='unavailable';cache.length=0;$('status').textContent='Unable to load published evidence. Its availability is unknown; try refreshing.';$('results').replaceChildren();}
 }
 function render(){
+ if(publishedState!=='ready')return;
  const q=$('query').value.trim().toLowerCase(),kind=$('kind').value;
  const rows=cache.filter(r=>(kind==='all'||r.kind===kind)&&[r.title,r.summary,r.details].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
  $('status').textContent=rows.length+' verified public record'+(rows.length===1?'':'s')+' matching filters ('+
   rows.filter(row=>row.kind==='mentions').length+' agenda mentions; '+
   rows.filter(row=>row.kind==='decisions').length+' verified legislative actions; neither implies a signed contract)'+
-  (agendaFeedWarning?' · Official agenda feed temporarily unavailable':'');
+  (publishedFeedWarnings.length?' · Temporarily unavailable: '+publishedFeedWarnings.join(', '):'')+
+  (feedLimitReached?' · This loaded sample may omit additional published records.':'');
  $('results').replaceChildren();
- if(!rows.length){$('results').append(textNode('p','No published records match. The database may not have verified entries yet.','empty'));return;}
- for(const r of rows){const card=document.createElement('article');card.className='card';card.append(textNode('span',r.kind==='mentions'?'Official agenda mention — not approval':r.kind==='decisions'?'Recorded legislative decision — not a signed contract':r.kind,'pill'),textNode('h2',r.title),textNode('div',[r.date,r.details].filter(Boolean).join(' · '),'meta'),textNode('p',r.summary));const href=safeLink(r.source);if(href){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=r.sourceTitle+' ↗';card.append(a);} $('results').append(card);}
+ if(!rows.length){$('results').append(textNode('p','No matches in the loaded evidence. Missing records do not establish the absence of surveillance.','empty'));return;}
+ for(const r of rows){const card=document.createElement('article');card.className='card';card.append(textNode('span',r.kind==='mentions'?'Official agenda mention — not approval':r.kind==='decisions'?'Recorded legislative decision — not a signed contract':r.kind,'pill'),textNode('h3',r.title),textNode('div',[r.date,r.details].filter(Boolean).join(' · '),'meta'),textNode('p',r.summary));const href=safeLink(r.source);if(href){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=r.sourceTitle+' ↗';card.append(a);} $('results').append(card);}
 }
 $('query').addEventListener('input',render);$('kind').addEventListener('change',render);$('refresh').addEventListener('click',load);load();
 </script></body></html>

@@ -80,6 +80,7 @@ const {chromium}=require('playwright');
   }
   const url=process.env.KATOPTRON_SMOKE_BASE||'https://ayeemecee0.github.io/Katoptron/';
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
+  await page.locator('#routeTools > summary').click();
   await page.locator('#from').fill(from.join(','));
   await page.locator('#to').fill(to.join(','));
   await page.locator('#planRoute').click();

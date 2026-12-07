@@ -29,6 +29,7 @@ const {record}=require('./publish_provider_health.cjs');
     {timeout:10000});
   // Exact coordinate inputs skip geocoding so only two real route credits
   // can be consumed during this check.
+  await page.locator('#routeTools > summary').click();
   await page.locator('#from').fill('38.5816,-121.4944');
   await page.locator('#to').fill('38.6779,-121.1761');
   await page.locator('#planRoute').click();

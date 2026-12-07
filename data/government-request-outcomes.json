@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "reviewed_through": "2026-12-07",
+  "display_timezone": "America/Los_Angeles",
+  "scope": "Ten identified Katoptron public-records requests. This is a review of these specific requests and available correspondence, not a representative measure of government transparency.",
+  "methodology": [
+    "Relevant sent requests and received Gmail threads were read; broad keyword, sender, agency-name, and reference-number searches were checked through December 7, 2026.",
+    "The Michigan administrative DOCX attachment was retrieved and read.",
+    "The Lafayette policy manual linked by the clerk was downloaded directly from the official public URL on December 7, 2026 and its ALPR policy was reviewed.",
+    "New York’s release link was checked and required portal sign-in. Ohio’s protected link was checked and returned an expired-message error. No authenticated portal content or protected message contents were accessed."
+  ],
+  "interpretation": "Missing accessible information leaves a claim unverified. It does not by itself establish misconduct, missing underlying records, or a legal violation.",
+  "requests": [
+    {
+      "id": "naperville-il-policy-4116-2026",
+      "agency": "City of Naperville",
+      "state": "Illinois",
+      "request_reference": "W340649-103026",
+      "sent_date": "2026-10-29",
+      "sent_at_utc": "2026-10-30T04:30:36Z",
+      "sent_at_pacific": "2026-10-29T21:30:36-07:00",
+      "first_reply_date": "2026-10-30",
+      "first_reply_at_utc": "2026-10-30T15:40:01Z",
+      "response_date": "2026-10-30",
+      "latest_reply_date": "2026-10-30",
+      "latest_reply_at_utc": "2026-10-30T15:40:01Z",
+      "reviewed_on": "2026-12-07",
+      "status": "acknowledged",
+      "requested_records": "Policy 41.16 versions dated October 8, 2025 and September 8, 2026, with approval and effective-date records; Revision comparisons or change summaries; Final administrative guidance for monthly audits, manual alert validation, sharing, and historical-search documentation.",
+      "response_summary": "The city acknowledged the request and assigned a reference number. No later reply found in reviewed mailbox as of December 7, 2026.",
+      "still_unknown": "Requested policy provenance and revision records; Requested final implementation guidance.",
+      "next_step": "Check the request portal for a later response or responsive records before characterizing the outcome.",
+      "agency_reply_reviewed": true,
+      "requested_records_reviewed": false,
+      "requested_records_reviewed_scope": "No requested original reviewed in this review.",
+      "access_barrier": null,
+      "access_barrier_detail": "Further response may be available only in the request portal; mailbox review does not establish the portal's current contents.",
+      "events": [
+        {
+          "date": "2026-10-29",
+          "at_utc": "2026-10-30T04:30:36Z",
+          "kind": "request_sent",
+          "summary": "Request sent for policy versions, approval records, revision comparisons, and final implementation guidance."
+        },
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T15:40:01Z",
+          "kind": "acknowledgment",
+          "summary": "The city acknowledged the request as W340649-103026. The notice displayed a required-completion date of November 6, 2026."
+        }
+      ],
+      "documents": [],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search plus received agency correspondence. Private message identifiers and original correspondence are retained separately."
+      },
+      "source_url": "https://www.naperville.il.us/589/Automated-License-Plate-Readers",
+      "source_label": "Agency source linked in the request",
+      "source_role": "Original request context; not proof of this email outcome",
+      "limitations": [
+        "The completion date is transcribed from the acknowledgment and is not a determination of a legal deadline or violation."
+      ],
+      "topic": "ALPR policy versions and implementation guidance"
+    },
+    {
+      "id": "green-bay-wi-sharing-retention-2026",
+      "agency": "Green Bay Police Department",
+      "state": "Wisconsin",
+      "request_reference": null,
+      "sent_date": "2026-10-29",
+      "sent_at_utc": "2026-10-30T04:30:38Z",
+      "sent_at_pacific": "2026-10-29T21:30:38-07:00",
+      "first_reply_date": null,
+      "first_reply_at_utc": null,
+      "response_date": null,
+      "latest_reply_date": null,
+      "latest_reply_at_utc": null,
+      "reviewed_on": "2026-12-07",
+      "status": "no_reply_found",
+      "requested_records": "Authorized sharing-agency export or list for 2025; Procedures for approving and reviewing sharing access; Retention policy and aggregate purge summaries, or an existing explanation for unavailable 2025 purge totals.",
+      "response_summary": "No later reply found in reviewed mailbox as of December 7, 2026.",
+      "still_unknown": "Requested sharing-authority list and review procedures; Requested retention and aggregate purge reporting.",
+      "next_step": "Look for a separately delivered response or records before any follow-up.",
+      "agency_reply_reviewed": false,
+      "requested_records_reviewed": false,
+      "requested_records_reviewed_scope": "No requested original reviewed in this review.",
+      "access_barrier": null,
+      "access_barrier_detail": "The reviewed mailbox does not establish whether these requested records have been made available elsewhere.",
+      "events": [
+        {
+          "date": "2026-10-29",
+          "at_utc": "2026-10-30T04:30:38Z",
+          "kind": "request_sent",
+          "summary": "Request sent for sharing authorizations, access review, and retention or purge reporting."
+        }
+      ],
+      "documents": [],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search. No matched agency reply was found in this review. Private message identifiers and original correspondence are retained separately."
+      },
+      "source_url": "https://www.greenbaywi.gov/DocumentCenter/View/18762/Green-Bay-PD-2025-Automated-License-Plate-Reader-ALPR-Annual-Audit",
+      "source_label": "Agency source linked in the request",
+      "source_role": "Original request context; audit not reverified in this mailbox review",
+      "limitations": [
+        "A missing matched email is not evidence that records do not exist or that the agency refused access."
+      ],
+      "topic": "Sharing permissions and retention records"
+    },
+    {
+      "id": "roseville-mn-audit-policy-2026",
+      "agency": "Roseville Police Department",
+      "state": "Minnesota",
+      "request_reference": null,
+      "sent_date": "2026-10-29",
+      "sent_at_utc": "2026-10-30T04:30:40Z",
+      "sent_at_pacific": "2026-10-29T21:30:40-07:00",
+      "first_reply_date": "2026-10-29",
+      "first_reply_at_utc": "2026-10-30T04:31:07Z",
+      "response_date": "2026-10-29",
+      "latest_reply_date": "2026-10-29",
+      "latest_reply_at_utc": "2026-10-30T04:31:07Z",
+      "reviewed_on": "2026-12-07",
+      "status": "acknowledged",
+      "requested_records": "2025 and 2026 ALPR policies and revision records; Agency response or action plan concerning the December 18, 2025 audit; Aggregate retention-compliance and corrective-action status records.",
+      "response_summary": "An automatic response acknowledged receipt. No later reply found in reviewed mailbox as of December 7, 2026.",
+      "still_unknown": "Requested policies and revision history; Requested audit response and corrective-action records.",
+      "next_step": "Look for a separately delivered response or records before any follow-up.",
+      "agency_reply_reviewed": true,
+      "requested_records_reviewed": false,
+      "requested_records_reviewed_scope": "No requested original reviewed in this review.",
+      "access_barrier": null,
+      "access_barrier_detail": "The reviewed mailbox contains no later matched substantive response.",
+      "events": [
+        {
+          "date": "2026-10-29",
+          "at_utc": "2026-10-30T04:30:40Z",
+          "kind": "request_sent",
+          "summary": "Request sent for policy history and aggregate audit follow-through."
+        },
+        {
+          "date": "2026-10-29",
+          "at_utc": "2026-10-30T04:31:07Z",
+          "kind": "acknowledgment",
+          "summary": "Automatic reply said requests are processed in order and may take ten business days."
+        }
+      ],
+      "documents": [],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search plus received agency correspondence. Private message identifiers and original correspondence are retained separately."
+      },
+      "source_url": "https://www.lrl.mn.gov/docs/2026/mandated/260188.pdf",
+      "source_label": "Agency source linked in the request",
+      "source_role": "Original request context; audit not reverified in this mailbox review",
+      "limitations": [
+        "This request concerns Roseville, Minnesota, not Roseville, California.",
+        "The acknowledgment's time estimate is not treated as a legal deadline."
+      ],
+      "topic": "Policy revisions and audit follow-through"
+    },
+    {
+      "id": "texas-comptroller-alpr-grants-2026",
+      "agency": "Texas Comptroller of Public Accounts",
+      "state": "Texas",
+      "request_reference": null,
+      "sent_date": "2026-10-29",
+      "sent_at_utc": "2026-10-30T04:30:42Z",
+      "sent_at_pacific": "2026-10-29T21:30:42-07:00",
+      "first_reply_date": "2026-10-29",
+      "first_reply_at_utc": "2026-10-30T04:30:51Z",
+      "response_date": "2026-10-29",
+      "latest_reply_date": "2026-10-29",
+      "latest_reply_at_utc": "2026-10-30T04:30:51Z",
+      "reviewed_on": "2026-12-07",
+      "status": "acknowledged",
+      "requested_records": "Signed final order and effective-date record for the October 2026 ALPR grant restriction; Final administrative grant guidance issued October 1–29, 2026; List of affected grant programs.",
+      "response_summary": "The agency acknowledged receipt and said responsive documents are accessed through its Comptroller Record Request System. No later reply found in reviewed mailbox as of December 7, 2026.",
+      "still_unknown": "Requested signed order and implementation guidance; Requested affected-program list.",
+      "next_step": "Check the agency's records portal for request status and any responsive documents.",
+      "agency_reply_reviewed": true,
+      "requested_records_reviewed": false,
+      "requested_records_reviewed_scope": "No requested original reviewed in this review.",
+      "access_barrier": "portal_login",
+      "access_barrier_detail": "Responsive documents are routed through a system requiring an account; that account was not inspected during this mailbox review.",
+      "events": [
+        {
+          "date": "2026-10-29",
+          "at_utc": "2026-10-30T04:30:42Z",
+          "kind": "request_sent",
+          "summary": "Request sent for the final order and implementation records underlying the October 2026 grant restriction."
+        },
+        {
+          "date": "2026-10-29",
+          "at_utc": "2026-10-30T04:30:51Z",
+          "kind": "acknowledgment",
+          "summary": "Receipt notice described the Comptroller Record Request System and said an account is required to view responsive documents."
+        }
+      ],
+      "documents": [],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search plus received agency correspondence. Private message identifiers and original correspondence are retained separately."
+      },
+      "source_url": "https://comptroller.texas.gov/about/media-center/news/20261013-no-spy-cameras-comptroller-huffines-announces-ban-on-grant-money-for-flock-cameras-and-license-plate-trackers-1791927171257",
+      "source_label": "Agency source linked in the request",
+      "source_role": "Original request context; announcement is not the requested signed order",
+      "limitations": [
+        "The notice does not establish whether responsive documents are currently in the portal."
+      ],
+      "topic": "ALPR grant restriction and implementation records"
+    },
+    {
+      "id": "los-altos-hills-ca-termination-2026",
+      "agency": "Town of Los Altos Hills",
+      "state": "California",
+      "request_reference": null,
+      "sent_date": "2026-10-29",
+      "sent_at_utc": "2026-10-30T04:30:44Z",
+      "sent_at_pacific": "2026-10-29T21:30:44-07:00",
+      "first_reply_date": null,
+      "first_reply_at_utc": null,
+      "response_date": null,
+      "latest_reply_date": null,
+      "latest_reply_at_utc": null,
+      "reviewed_on": "2026-12-07",
+      "status": "no_reply_found",
+      "requested_records": "Council action or minutes concerning the January 15, 2026 termination; Signed or delivered cancellation notice and vendor acknowledgment; Aggregate equipment deactivation, removal, and data-access disposition records.",
+      "response_summary": "No later reply found in reviewed mailbox as of December 7, 2026.",
+      "still_unknown": "Requested termination authorization and notice; Requested vendor acknowledgment and aggregate implementation records.",
+      "next_step": "Look for a separately delivered response or records before any follow-up.",
+      "agency_reply_reviewed": false,
+      "requested_records_reviewed": false,
+      "requested_records_reviewed_scope": "No requested original reviewed in this review.",
+      "access_barrier": null,
+      "access_barrier_detail": "The reviewed mailbox does not establish whether these requested records have been made available elsewhere.",
+      "events": [
+        {
+          "date": "2026-10-29",
+          "at_utc": "2026-10-30T04:30:44Z",
+          "kind": "request_sent",
+          "summary": "Request sent for termination and equipment-removal records."
+        }
+      ],
+      "documents": [],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search. No matched agency reply was found in this review. Private message identifiers and original correspondence are retained separately."
+      },
+      "source_url": "https://www.losaltoshills.ca.gov/455/Automatic-License-Plate-Readers-ALPR",
+      "source_label": "Agency source linked in the request",
+      "source_role": "Original request context; not proof of this email outcome",
+      "limitations": [
+        "The review does not establish whether cameras remain active or whether cancellation was implemented."
+      ],
+      "topic": "Contract cancellation and camera removal"
+    },
+    {
+      "id": "alexandria-va-audit-procedures-2026",
+      "agency": "Alexandria Police Department",
+      "state": "Virginia",
+      "request_reference": null,
+      "sent_date": "2026-10-29",
+      "sent_at_utc": "2026-10-30T04:30:45Z",
+      "sent_at_pacific": "2026-10-29T21:30:45-07:00",
+      "first_reply_date": "2026-10-30",
+      "first_reply_at_utc": "2026-10-30T13:23:53Z",
+      "response_date": "2026-10-30",
+      "latest_reply_date": "2026-10-30",
+      "latest_reply_at_utc": "2026-10-30T16:30:02Z",
+      "reviewed_on": "2026-12-07",
+      "status": "residency_restricted",
+      "requested_records": "Current ALPR policy and version history; Thirty-day audit checklist and procedures; 2026 aggregate audit-completion and corrective-action records.",
+      "response_summary": "After requesting contact information, the agency declined the nonresident request and suggested filing through someone with a Virginia address. No requested records were included in the reviewed exchange.",
+      "still_unknown": "Requested policy and version history; Requested audit procedures and aggregate outcomes.",
+      "next_step": "A resident requester or another public source may provide an access route to the same records.",
+      "agency_reply_reviewed": true,
+      "requested_records_reviewed": false,
+      "requested_records_reviewed_scope": "No requested original reviewed in this review.",
+      "access_barrier": "residency",
+      "access_barrier_detail": "The agency applied a requester-residency restriction.",
+      "events": [
+        {
+          "date": "2026-10-29",
+          "at_utc": "2026-10-30T04:30:45Z",
+          "kind": "request_sent",
+          "summary": "Request sent for policy and aggregate audit records."
+        },
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T13:23:53Z",
+          "kind": "requester_information_requested",
+          "summary": "The agency requested contact information and cost-estimate preferences."
+        },
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T16:27:15Z",
+          "kind": "requester_followup",
+          "summary": "Requester supplied contact information, disclosed non-Virginia residency, and asked for voluntary release."
+        },
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T16:30:02Z",
+          "kind": "access_declined",
+          "summary": "The agency declined access based on non-Virginia residency and suggested a request through a Virginia address."
+        }
+      ],
+      "documents": [],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search plus received agency correspondence. Private message identifiers and original correspondence are retained separately."
+      },
+      "source_url": "https://alexandriava.gov/police-department/license-plate-reader-dashboard-and-response-to-city-council-questions-on-flock",
+      "source_label": "Agency source linked in the request",
+      "source_role": "Original request context; not proof of this email outcome",
+      "limitations": [
+        "This is a description of the agency's response, not a legal conclusion about the access restriction.",
+        "No inference is made about whether audits occurred."
+      ],
+      "topic": "ALPR policy and audit records"
+    },
+    {
+      "id": "ohio-obm-flock-contract-2026",
+      "agency": "Ohio Office of Budget and Management / Controlling Board",
+      "state": "Ohio",
+      "request_reference": "DPS0105268",
+      "sent_date": "2026-10-30",
+      "sent_at_utc": "2026-10-30T15:42:55Z",
+      "sent_at_pacific": "2026-10-30T08:42:55-07:00",
+      "first_reply_date": "2026-10-30",
+      "first_reply_at_utc": "2026-10-30T15:43:01Z",
+      "response_date": "2026-11-05",
+      "latest_reply_date": "2026-11-05",
+      "latest_reply_at_utc": "2026-11-05T18:50:48Z",
+      "reviewed_on": "2026-12-07",
+      "status": "protected_response",
+      "requested_records": "Final approved Controlling Board request DPS0105268 and approval or meeting record; Sole-source justification; Supplier-signed Flock subscription contract DPS020262; Aggregate payment, encumbrance, and completion summaries associated with the request.",
+      "response_summary": "An encrypted-response notice arrived November 5 and stated that access would expire December 5. When checked December 7, the protected link returned an expired-message error. The reply’s contents and any attached records remain unknown.",
+      "still_unknown": "The contents and disposition of the encrypted reply; All requested documents until the protected reply is retrieved and assessed.",
+      "next_step": "Ask the agency to reissue the response and, where possible, provide stable public document links.",
+      "agency_reply_reviewed": true,
+      "requested_records_reviewed": false,
+      "requested_records_reviewed_scope": "No requested original reviewed in this review.",
+      "access_barrier": "protected_delivery",
+      "access_barrier_detail": "The protected delivery link has expired. Its contents cannot be inspected through the checked link.",
+      "events": [
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T15:42:55Z",
+          "kind": "request_sent",
+          "summary": "Request sent for approval, justification, contract, and aggregate payment records."
+        },
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T15:43:01Z",
+          "kind": "acknowledgment",
+          "summary": "Automatic reply acknowledged submission to the Office of Budget and Management."
+        },
+        {
+          "date": "2026-11-05",
+          "at_utc": "2026-11-05T18:50:48Z",
+          "kind": "protected_response_notice",
+          "summary": "An encrypted-response notification arrived. Its stated access expiration was December 5, 2026 at 18:51 UTC."
+        },
+        {
+          "date": "2026-12-07",
+          "kind": "protected_link_checked",
+          "summary": "The protected link was opened and returned an expired-message error; no message contents were available."
+        }
+      ],
+      "documents": [
+        {
+          "name": "Protected reply notification",
+          "kind": "protected_response_notice",
+          "original_reviewed": false,
+          "requested_record": false,
+          "description": "The notification was reviewed and the protected link returned an expired-message error on December 7. The message contents and any requested originals remain unknown."
+        }
+      ],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search plus received agency correspondence. Private message identifiers and original correspondence are retained separately."
+      },
+      "source_url": "https://controllingboard.obm.ohio.gov/Print/PrintCBRequest?id=511a4ceb-9a1e-420f-b949-2257330dbf4a",
+      "source_label": "Agency source linked in the request",
+      "source_role": "Original request context; not proof of the protected response contents",
+      "limitations": [
+        "The expired delivery link does not establish whether the underlying reply released records, withheld records, or denied the request."
+      ],
+      "topic": "Flock contract, approval and payment records"
+    },
+    {
+      "id": "michigan-dtmb-sab-minutes-2026",
+      "agency": "Michigan Department of Technology, Management and Budget / State Administrative Board",
+      "state": "Michigan",
+      "request_reference": null,
+      "sent_date": "2026-10-30",
+      "sent_at_utc": "2026-10-30T15:54:54Z",
+      "sent_at_pacific": "2026-10-30T08:54:54-07:00",
+      "first_reply_date": "2026-10-30",
+      "first_reply_at_utc": "2026-10-30T17:51:25Z",
+      "response_date": "2026-10-30",
+      "latest_reply_date": "2026-10-30",
+      "latest_reply_at_utc": "2026-10-30T17:51:25Z",
+      "reviewed_on": "2026-12-07",
+      "status": "requester_details_required",
+      "requested_records": "Authentic final State Administrative Board minutes for June 3, 2025; Separate approval record for those minutes, if one exists.",
+      "response_summary": "The attached administrative response says the request could not be processed because complete contact information was not provided. It asks for a request containing the required identifying and contact details. It does not provide the requested minutes.",
+      "still_unknown": "Requested June 3, 2025 final minutes; Any separate approval record.",
+      "next_step": "Provide the missing requester details so the agency can process the request.",
+      "agency_reply_reviewed": true,
+      "requested_records_reviewed": false,
+      "requested_records_reviewed_scope": "No requested original reviewed in this review.",
+      "access_barrier": "requester_details",
+      "access_barrier_detail": "Required requester details were incomplete in the initial submission.",
+      "events": [
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T15:54:54Z",
+          "kind": "request_sent",
+          "summary": "Request sent for an authentic final-minutes PDF and any separate approval record after the monitored historical URL returned an access error."
+        },
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T17:51:25Z",
+          "kind": "requester_information_requested",
+          "summary": "An attached administrative response asked for complete contact information before processing."
+        },
+        {
+          "date": "2026-12-07",
+          "at_utc": "2026-12-07",
+          "kind": "administrative_attachment_reviewed",
+          "summary": "The administrative DOCX response was downloaded and read; it contains no requested minutes."
+        }
+      ],
+      "documents": [
+        {
+          "name": "Administrative response requesting complete contact information",
+          "kind": "administrative_response",
+          "original_reviewed": true,
+          "requested_record": false,
+          "received_date": "2026-10-30",
+          "reviewed_on": "2026-12-07",
+          "sha256": "c4a01a9743c8f8914ffcbb0ce51aa73bff2caa2f4cbc788305febba827099b5d",
+          "public_copy_available": false,
+          "description": "Administrative response, not the requested final minutes. Raw correspondence is retained privately."
+        }
+      ],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search plus received agency correspondence. Private message identifiers and original correspondence are retained separately."
+      },
+      "source_url": "https://www.michigan.gov/foia-dtmb",
+      "source_label": "Agency records-request procedures",
+      "source_role": "Public procedure link supplied in the response",
+      "limitations": [
+        "This is an administrative request-completion issue, not a finding that records were withheld or do not exist."
+      ],
+      "topic": "June 2025 State Administrative Board minutes"
+    },
+    {
+      "id": "new-york-dcjs-lpr-model-policy-2026",
+      "agency": "New York Division of Criminal Justice Services",
+      "state": "New York",
+      "request_reference": "R000562-103026",
+      "sent_date": "2026-10-30",
+      "sent_at_utc": "2026-10-30T15:54:57Z",
+      "sent_at_pacific": "2026-10-30T08:54:57-07:00",
+      "first_reply_date": "2026-10-30",
+      "first_reply_at_utc": "2026-10-30T16:40:09Z",
+      "response_date": "2026-11-12",
+      "latest_reply_date": "2026-11-12",
+      "latest_reply_at_utc": "2026-11-12T17:17:09Z",
+      "reviewed_on": "2026-12-07",
+      "status": "release_notified",
+      "requested_records": "Original 2021 MPTC license-plate-reader model policy previously described as the June 2021 version; Dated cover or approval page sufficient to authenticate the historical edition.",
+      "response_summary": "The agency said it located responsive records in its FOIL portal. It clarified that there was no June 2021 version: the March 2021 model policy was in effect during June. The released original has not yet been retrieved or reviewed.",
+      "still_unknown": "Acquire and authenticate the March 2021 original; Inspect cover or approval information and compare it to the historical monitored source.",
+      "next_step": "Retrieve the released portal original and record its version, original bytes, and document fingerprint before marking it reviewed.",
+      "agency_reply_reviewed": true,
+      "requested_records_reviewed": false,
+      "requested_records_reviewed_scope": "No requested original reviewed in this review.",
+      "access_barrier": "portal_login",
+      "access_barrier_detail": "The released-record link was opened on December 7 and required an agency portal login. No policy original was accessible before sign-in.",
+      "events": [
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T15:54:57Z",
+          "kind": "request_sent",
+          "summary": "Request sent for the historical 2021 model policy and its version or approval information."
+        },
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T16:40:09Z",
+          "kind": "acknowledgment",
+          "summary": "Agency acknowledged request R000562-103026."
+        },
+        {
+          "date": "2026-11-12",
+          "at_utc": "2026-11-12T17:17:09Z",
+          "kind": "portal_release_announced",
+          "summary": "Agency announced responsive records in the FOIL portal and clarified that March 2021 was the edition in effect in June 2021."
+        },
+        {
+          "date": "2026-12-07",
+          "kind": "portal_login_observed",
+          "summary": "The released-record link opened the agency’s FOIL portal sign-in page. No requested original was available without authentication."
+        }
+      ],
+      "documents": [
+        {
+          "name": "Historical MPTC model policy announced in portal",
+          "kind": "released_record_unretrieved",
+          "original_reviewed": false,
+          "requested_record": true,
+          "description": "Agency says the March 2021 edition was in effect in June 2021. Portal original not retrieved or reviewed."
+        }
+      ],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search plus received agency correspondence. Private message identifiers and original correspondence are retained separately."
+      },
+      "source_url": "https://www.criminaljustice.ny.gov/crimnet/ojsa/standards/MPTC%20LPR%20Model%20Policy%202021.pdf",
+      "source_label": "Agency source linked in the request",
+      "source_role": "Historical request context; not proof of retrieved portal original",
+      "limitations": [
+        "The edition correction is an attributed agency statement.",
+        "The email release notice is not the released policy itself and had no downloadable Gmail attachment."
+      ],
+      "topic": "Historical 2021 license-plate-reader model policy"
+    },
+    {
+      "id": "lafayette-co-policy-termination-2026",
+      "agency": "City of Lafayette / Lafayette Police Department",
+      "state": "Colorado",
+      "request_reference": null,
+      "sent_date": "2026-10-30",
+      "sent_at_utc": "2026-10-30T15:58:05Z",
+      "sent_at_pacific": "2026-10-30T08:58:05-07:00",
+      "first_reply_date": "2026-10-30",
+      "first_reply_at_utc": "2026-10-30T16:04:01Z",
+      "response_date": "2026-10-30",
+      "latest_reply_date": "2026-10-30",
+      "latest_reply_at_utc": "2026-10-30T23:03:14Z",
+      "reviewed_on": "2026-12-07",
+      "status": "partial_records",
+      "requested_records": "Archived historical Flock Safety ALPR Program webpage and maintained revision or publication date; Most recent adopted police policy and final dated 2026 revisions; Signed termination notice to the vendor and confirmation of receipt, if maintained; Aggregate equipment deactivation or removal records, if they exist.",
+      "response_summary": "The clerk supplied a public policy-manual link and directed the remaining items to city and police records forms. The linked manual was retrieved on December 7, 2026. Policy 424 covers ALPR use, search documentation, retention, and audits; the requested historical page, termination notice, and implementation records remain unresolved in this review.",
+      "still_unknown": "Historical webpage original and date; Final dated 2026 policy revisions or adoption provenance beyond the manual's displayed footer; Signed termination notice and vendor receipt; Aggregate equipment deactivation or removal records.",
+      "next_step": "Preserve the reviewed policy and seek the unresolved historical, termination, and implementation records through the named custodians.",
+      "agency_reply_reviewed": true,
+      "requested_records_reviewed": true,
+      "requested_records_reviewed_scope": "Partial: current linked ALPR policy only",
+      "access_barrier": "request_channel",
+      "access_barrier_detail": "Historical webpage and termination records were redirected to separate forms. The policy describes required practices; it does not by itself verify their implementation.",
+      "events": [
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T15:58:05Z",
+          "kind": "request_sent",
+          "summary": "Request sent for the historical page, latest adopted policy and final 2026 revisions, termination notice, and equipment deactivation or removal records."
+        },
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T16:04:01Z",
+          "kind": "records_form_referral",
+          "summary": "Police response directed the requester to the criminal-justice record-request form."
+        },
+        {
+          "date": "2026-10-30",
+          "at_utc": "2026-10-30T23:03:14Z",
+          "kind": "policy_link_and_referrals",
+          "summary": "Clerk supplied the policy manual and vendor transparency links and directed other items to city or police request forms."
+        },
+        {
+          "date": "2026-12-07",
+          "at_utc": "2026-12-07T19:06:51.961141Z",
+          "kind": "responsive_policy_retrieved",
+          "summary": "The current official policy-manual PDF was downloaded and Policy 424, printed pages 360–364, was reviewed."
+        }
+      ],
+      "documents": [
+        {
+          "name": "Lafayette PD Policy Manual, Policy 424",
+          "kind": "responsive_policy",
+          "original_reviewed": true,
+          "requested_record": true,
+          "public_url": "https://www.lafayetteco.gov/DocumentCenter/View/29565/Lafayette-Police-Department-Policy-Manual",
+          "sha256": "4fa1291bd10dccf28531975ab2dc8209ac6547c459cc5bdfcdd548cb345f7aab",
+          "retrieved_date": "2026-12-07",
+          "retrieved_at_utc": "2026-12-07T19:06:51.961141Z",
+          "document_footer_date": "2026-07-28",
+          "footer_date_is_effective_date": false,
+          "page_count": 705,
+          "printed_pages": [
+            360,
+            361,
+            362,
+            363,
+            364
+          ],
+          "historical_bytes_note": "The bytes were retrieved December 7, 2026. Their identity to the October 30 linked document is unverified.",
+          "description": "Policy 424 requires documented search reasons, provides for 30-day vendor storage with evidence-retention exceptions, and calls for regular audits. These are written requirements, not evidence that each practice occurred."
+        }
+      ],
+      "provenance": {
+        "kind": "reviewed_private_correspondence",
+        "description": "Sanitized summary of the sent request and relevant mailbox search plus received agency correspondence. Private message identifiers and original correspondence are retained separately. Linked public policy original downloaded on December 7, 2026; byte fingerprint and relevant pages verified."
+      },
+      "source_url": "https://www.lafayetteco.gov/DocumentCenter/View/29565/Lafayette-Police-Department-Policy-Manual",
+      "source_label": "Policy manual supplied by the agency",
+      "source_role": "Responsive public policy linked in email; original bytes retrieved and reviewed December 7, 2026",
+      "limitations": [
+        "The footer date is not treated as an independently verified adoption or effective date.",
+        "The policy alone does not prove audits occurred, equipment was removed, or the vendor contract was terminated."
+      ],
+      "topic": "ALPR policy, historical webpage and termination records"
+    }
+  ]
+}

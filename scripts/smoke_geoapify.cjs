@@ -53,6 +53,7 @@ const assert=require('node:assert/strict');
     'https://ayeemecee0.github.io/Katoptron/',
     {waitUntil:'domcontentloaded',timeout:45000});
   await page.waitForFunction(()=>window.KATOPTRON_CONFIG?.locationProvider==='geoapify');
+  await page.locator('#routeTools > summary').click();
   assert.equal(await page.locator('#geoapifyAttribution').isVisible(),true);
   await page.locator('#from').fill('Sacramento');
   await page.locator('#to').fill('Folsom');

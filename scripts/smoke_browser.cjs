@@ -68,6 +68,7 @@ const assert=require('node:assert/strict');
     .every(item=>item.evidence_summary.includes('NOT established')),
     'Source-attributed camera markers must retain their explicit unverifiable-status warning');
   assert.ok(tierSecurity.privateEvidenceStatus===401 || tierSecurity.privateEvidenceStatus===403);
+  await page.locator('#mapOptions > summary').click();
   await page.locator('#showProvisional').check();
   await page.locator('#showProvisional').uncheck();
   await page.waitForFunction(()=>document.querySelector('#stateEvidenceStatus')?.textContent?.includes('states with published'),{timeout:20000});
@@ -85,6 +86,7 @@ const assert=require('node:assert/strict');
   await page.waitForFunction(()=>Number(document.querySelector('#exactCount')?.textContent)>=74,{timeout:25000});
   // Independently verified council agenda mentions are NOT camera installations.
   await page.waitForFunction(()=>document.querySelector('#agendaMapStatus')?.textContent?.includes('agenda mention'),{timeout:20000});
+  await page.locator('#programDetails > summary').click();
   await page.locator('#agenda-map-heading').click();
   assert.ok(await page.locator('#agendaMapList > li').count()>=1);
   await page.locator('#agendaMapSearch').fill('Oakland');
@@ -172,6 +174,7 @@ const assert=require('node:assert/strict');
       {distance:3200,duration:260,
       geometry:{type:'LineString',coordinates:[[lon-.01,lat],[lon,lat+.025],[lon+.01,lat]]}}]})});
   });
+  await page.locator('#routeTools > summary').click();
   await page.locator('#from').fill(String(lat)+','+String(lon-.01));
   await page.locator('#to').fill(String(lat)+','+String(lon+.01));
   await page.locator('#planRoute').click();

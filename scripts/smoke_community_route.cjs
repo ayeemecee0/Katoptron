@@ -57,6 +57,7 @@ const fixtures=require('./browser_source_fixtures.cjs');
        {distance:2800,duration:250,
         geometry:{type:'LineString',coordinates:[[lon-.008,lat],[lon,lat+.015],[lon+.008,lat]]}}
       ]})}));
+  await page.locator('#routeTools > summary').click();
   await page.locator('#from').fill(lat+','+(lon-.008));
   await page.locator('#to').fill(lat+','+(lon+.008));
   await page.locator('#planRoute').click();
