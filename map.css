@@ -121,7 +121,7 @@ main p a, main .footnote a {text-decoration:underline;text-underline-offset:.16e
 .map-home .legend{gap:14px;padding:11px 22px;align-items:flex-start}
 .map-home .legend span{font-size:10px;min-height:20px;line-height:1.5}
 .map-home .legend-more{margin-left:auto;max-width:100%}
-.map-home .legend-more summary{font-size:10px;color:#b7cdd5;min-height:20px}
+.map-home .legend-more summary{font-size:10px;color:#b7cdd5;min-height:28px}
 .map-home .legend-more>div{display:grid;gap:8px;margin:10px 0 0}
 .map-home .timeline{padding:0 22px;background:#101d27;border-top:1px solid #293d48}
 .map-home .timeline>summary{padding:15px 0;font-size:13px;color:#bbd2d9;font-weight:650;list-style:disclosure-closed;display:list-item}
@@ -148,7 +148,7 @@ main p a, main .footnote a {text-decoration:underline;text-underline-offset:.16e
 @media(max-width:810px){
  .map-home .masthead{height:auto;min-height:0;padding:14px 18px 8px;gap:8px}
  .map-home .brand small{font-size:9px}
- .map-home .masthead nav{width:100%;justify-content:space-between;gap:3px;padding:5px 0;overflow:visible}
+ .map-home .masthead nav{width:100%;justify-content:space-between;flex-wrap:wrap;gap:3px;padding:5px 0;overflow:visible}
  .map-home .masthead nav a{font-size:12px;letter-spacing:0;padding:9px 10px;min-height:40px;flex-shrink:1}
  .map-home .workspace{display:flex;flex-direction:column}
  .map-home .sidebar{display:contents}

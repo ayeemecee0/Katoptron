@@ -122,6 +122,13 @@ jobs:
           node scripts/smoke_simple_pages.cjs
           node scripts/smoke_browser.cjs
           node scripts/smoke_mobile.cjs
+          node scripts/smoke_verified_agency_dossiers.cjs
+          node scripts/smoke_agency_intelligence.cjs
+          node scripts/smoke_agency_timeline_and_acquisition.cjs
+          node scripts/smoke_evidence_conversion.cjs
+          node scripts/smoke_accessibility.cjs
+          node scripts/smoke_zoom_accessibility.cjs
+          node scripts/smoke_m8_adversarial_accessibility.cjs
       - name: Preserve desktop and mobile review screenshots
         if: always()
         uses: actions/upload-artifact@v4

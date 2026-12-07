@@ -11,6 +11,8 @@ const {chromium}=require('playwright');
   assert.equal(r?.status(),200);
   await page.waitForFunction(()=>document.querySelector('#profileTitle')?.textContent?.includes('Folsom'),
      null,{timeout:45000});
+  await page.locator('#profile .profile-actions > summary').click();
+  assert.equal(await page.locator('#timelineLink').isVisible(),true);
   const href=await page.locator('#timelineLink').getAttribute('href');
   assert.ok(href?.includes('agency-timeline.html?place='));
   r=await page.goto(new URL(href,base).href,{waitUntil:'domcontentloaded',timeout:40000});

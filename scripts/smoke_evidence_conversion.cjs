@@ -39,6 +39,8 @@ const {chromium}=require('playwright');
   const xray=await page.goto(new URL('agency-xray.html',process.env.KATOPTRON_SMOKE_BASE||'http://127.0.0.1:8765/').href,{waitUntil:'domcontentloaded',timeout:20000});
   assert.equal(xray.status(),200);
   await page.waitForFunction(()=>document.querySelector('#municipalSourceStatus')?.textContent?.includes('11 original-government'),null,{timeout:12000});
+  await page.locator('#municipalSources > summary').click();
+  assert.equal(await page.locator('#municipalSourceCards').isVisible(),true);
   assert.equal(await page.locator('#municipalSourceCards article').count(),11);
   assert.match(await page.locator('#municipalSourceCards').textContent(),/South Portland Police Department/);
   assert.deepEqual(errors,[]);
