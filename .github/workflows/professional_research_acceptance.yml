@@ -11,6 +11,19 @@ on:
       - 'records-copilot.js'
       - 'scripts/test_records_copilot.cjs'
       - 'scripts/test_navigation_audit.cjs'
+      - 'scripts/test_transparency.cjs'
+      - 'scripts/smoke_transparency.cjs'
+      - 'scripts/smoke_simple_pages.cjs'
+      - 'transparency.js'
+      - 'transparency-app.js'
+      - 'data/government-request-outcomes.json'
+      - 'records.html'
+      - 'records.css'
+      - 'agency-xray.html'
+      - 'map.css'
+      - 'map-disclosure.js'
+      - 'scripts/smoke_browser.cjs'
+      - 'scripts/smoke_mobile.cjs'
       - 'index.html'
       - 'research-workspace.js'
       - 'research-workspace.html'
@@ -35,6 +48,18 @@ on:
       - 'records-copilot.js'
       - 'index.html'
       - 'research-plans.html'
+      - 'research-workspace.html'
+      - 'agency-xray.html'
+      - 'records.html'
+      - 'records.css'
+      - 'transparency.js'
+      - 'transparency-app.js'
+      - 'data/government-request-outcomes.json'
+      - 'map.css'
+      - 'map-disclosure.js'
+      - 'scripts/test_transparency.cjs'
+      - 'scripts/smoke_transparency.cjs'
+      - 'scripts/smoke_simple_pages.cjs'
       - '.github/workflows/professional_research_acceptance.yml'
   workflow_dispatch:
 permissions:
@@ -63,6 +88,8 @@ jobs:
         run: node scripts/test_records_copilot.cjs
       - name: Check minimal homepage navigation with historical evidence routes preserved
         run: node scripts/test_navigation_audit.cjs
+      - name: Verify reviewed correspondence, records receipt and public provenance boundaries
+        run: node scripts/test_transparency.cjs
       - name: Reject malformed Javascript and inline client scripts
         run: |
           node --check research-templates.js
@@ -70,7 +97,49 @@ jobs:
           node --check research-workspace.js
           node --check research-pilot.js
           node --check watch-email.js
+          node --check transparency.js
+          node --check transparency-app.js
+          node --check map-disclosure.js
           node -e "const fs=require('fs');for(const p of ['research-plans.html','research-workspace.html','government-watch.html']){const t=fs.readFileSync(p,'utf8');for(const x of t.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/g))new Function(x[1]);}console.log('PROFESSIONAL_CLIENT_SYNTAX_PASS')"
+  simplified_browser:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned browser client
+        run: npm install --no-save --no-package-lock playwright@1.56.1
+      - name: Start static preview
+        run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/katoptron-simple-pages.log 2>&1 &
+      - name: Check transparency outcomes, simplified map and mobile disclosures
+        env:
+          KATOPTRON_SMOKE_BASE: http://127.0.0.1:8765/
+        run: |
+          node scripts/smoke_transparency.cjs
+          node scripts/smoke_simple_pages.cjs
+          node scripts/smoke_browser.cjs
+          node scripts/smoke_mobile.cjs
+          node scripts/smoke_verified_agency_dossiers.cjs
+          node scripts/smoke_agency_intelligence.cjs
+          node scripts/smoke_agency_timeline_and_acquisition.cjs
+          node scripts/smoke_evidence_conversion.cjs
+          node scripts/smoke_accessibility.cjs
+          node scripts/smoke_zoom_accessibility.cjs
+          node scripts/smoke_m8_adversarial_accessibility.cjs
+      - name: Preserve desktop and mobile review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simplified-pages-review
+          path: |
+            artifacts/*.png
+            katoptron-smoke-failure.png
+            katoptron-mobile-smoke-failure.png
+          if-no-files-found: ignore
+          retention-days: 14
   isolated_rls_and_lifecycle:
     runs-on: ubuntu-latest
     timeout-minutes: 13

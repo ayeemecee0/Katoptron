@@ -40,15 +40,15 @@ try{
   historicalSnapshot.original_historical_recovered!==13||
   historicalSnapshot.original_historical_held!==6||
   historicalSnapshot.cumulative_authenticated_originals_across_two_runs!==13||
-  historicalSnapshot.latest_observed_full_run.accessible_historical!==11||
+  historicalSnapshot.latest_observed_full_run.accessible_historical!==13||
   historicalLeads.research_leads.length!==8||
   historicalLeads.number_of_editorially_approved_new_source_version_differences!==0)
 
   throw Error('Evidence inventory incomplete or changed without review');
- $('summary').textContent='14 original-issuer research opportunities from the initial docket · '+historicalSnapshot.original_historical_recovered+' of 19 original historical URLs reachable in the latest deployment '+historicalSnapshot.verified_at.slice(0,10)+' run (13 ever verified across runs)'+' · '+historicalLeads.research_leads.length+' additional source-attributed research leads · 0 new independent source-version approvals';
- $('historicalRecoverySummary').textContent='Current deployed verification ('+historicalSnapshot.verified_at.slice(0,10)+'): '+historicalSnapshot.latest_observed_full_run.accessible_historical+'/19 exact historical originals currently accessible and SHA-256 authenticated; '+historicalSnapshot.latest_observed_full_run.held_historical+' remain held. Nationwide '+historicalSnapshot.latest_observed_full_run.accessible_nationwide+'/138 accessible originals. These values may change with government publisher availability.';
+ $('summary').textContent='14 original-issuer research opportunities from the initial docket · '+historicalSnapshot.original_historical_recovered+' of 19 original historical URLs reachable in the archived '+historicalSnapshot.verified_at.slice(0,10)+' run (13 ever verified across runs)'+' · '+historicalLeads.research_leads.length+' additional source-attributed research leads · 0 new independent source-version approvals';
+ $('historicalRecoverySummary').textContent='Archived verification ('+historicalSnapshot.verified_at.slice(0,10)+'): '+historicalSnapshot.latest_observed_full_run.accessible_historical+'/19 exact historical originals accessible and SHA-256 authenticated at that run; '+historicalSnapshot.latest_observed_full_run.held_historical+' held at that run. Nationwide '+historicalSnapshot.latest_observed_full_run.accessible_nationwide+'/138 accessible originals. This is a dated receipt, not a current availability check.';
  const latestRun=el($('historicalRecoveryItems'),'p');
- src(latestRun,historicalSnapshot.source_run,'Inspect latest production verified original source hashes');
+ src(latestRun,historicalSnapshot.source_run,'Inspect archived production original-source hashes');
  const recentRun=el($('historicalRecoveryItems'),'p');
  src(recentRun,historicalSnapshot.latest_observed_full_run.url,'Inspect the same complete run including Nevada PDF');
  const nv=el($('historicalRecoveryItems'),'p','Nevada Douglas County original PDF recovered in the later run: 31 pages; SHA-256 '+historicalSnapshot.additional_publisher_authentication.sha256+'.');
@@ -78,12 +78,12 @@ try{
   el(art,'p',lead.next_government_original);
   el(art,'small','Research-only source attribution. Automated original-byte hash: not verified. No automated Watch event.');
  }
- $('editorialApprovalStatus').textContent=approvals.total_clauses+' original-source clauses queued for human independent review; '+approvals.independent_editor_approved+' independently approved. Naperville records request sent; official response pending.';
+ $('editorialApprovalStatus').textContent=approvals.total_clauses+' original-source clauses in the October 2026 review queue; '+approvals.independent_editor_approved+' independently approved. Naperville request status here is historical; see Transparency for the latest reviewed reply.';
  for(const q of requests.requests){
   const art=el($('requestOutcomes'),'article');
   el(art,'h3',q.agency);
   el(art,'p',q.requested_records);
-  el(art,'small','Submitted: '+q.sent_date+' · Status: '+q.status+' · Agency response verified: '+(q.records_received?'yes':'no')+' · Research time saved: unmeasured');
+  el(art,'small','Submitted: '+q.sent_date+' · Status: '+q.status+' · Requested records reviewed at this snapshot: '+(q.records_received?'yes':'no')+' · Research time saved: unmeasured');
  }
  $('sourceValueSummary').textContent=priorities.highest_priority_states.length+' underrepresented jurisdictions with just one original monitored government URL. Baseline '+priorities.current_baseline.accessible_urls+'/'+priorities.current_baseline.source_urls+' accessible.';
  for(const st of priorities.highest_priority_states){
@@ -114,7 +114,7 @@ try{
   el(c,'p',entry.next_check);
   el(c,'small','Source verification is not proof that a case was resolved. Related correspondence should be reconciled using the request tracker.');
  }
- $('workflowStatus').textContent='10 source-check workflows; '+requests.requests.length+' related government requests sent, '+requests.requests.filter(x=>x.status==='acknowledged').length+' acknowledgments at the dated record review. No substantive responses or independently closed findings verified.';
+ $('workflowStatus').textContent='10 source-check workflows; '+requests.requests.length+' related government requests sent, '+requests.requests.filter(x=>x.status==='acknowledged').length+' acknowledgments at the dated record review. No substantive responses or independently closed findings were verified in that October 29 snapshot. See Transparency for newer correspondence.';
  function showLeads(){
   const q=$('searchLeads').value.trim().toLowerCase();
   $('leadCards').replaceChildren();
@@ -144,9 +144,9 @@ try{
   el(d,'p',alt.why_relevant);
   const receipt=alternateReceipts.receipts.find(r=>r.source_id===alt.id);
   if(!receipt)throw Error('Missing issuer-alt observation receipt');
-  el(d,'p','Live government-original retrieval: '+(receipt.status.startsWith('original_')?'Accessible, SHA-256 fingerprinted':'Still held: '+receipt.status));
+  el(d,'p','Archived government-original retrieval: '+(receipt.status.startsWith('original_')?'Accessible, SHA-256 fingerprinted':'Held at this review: '+receipt.status));
   const box=el(d,'p');src(box,alt.source_url,'Inspect alternate original-government publisher page');
-  el(d,'small','Original source remains held and preserved; alternate subject equivalence NOT independently confirmed.');
+  el(d,'small','The original source was held at that review; alternate subject equivalence was not independently confirmed.');
  }
  $('alternateStatus').textContent=alternateReceipts.alternate_sources_accessible+' of '+alternates.originals.length+' official issuer alternate URLs in the original dated review accessible; '+historicalSnapshot.original_historical_recovered+' original historical sources were subsequently recovered in the source-monitor verification.';
  for(const item of held.resolutions){

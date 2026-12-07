@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Katoptron | Agency X-Ray</title>
+<title>Katoptron | Agencies</title>
 <meta name="description" content="Explore source-linked Flock camera positions, government actions, vendor disclosures and unknowns by locality.">
 <link rel="stylesheet" href="./a11y.css">
 <style>
 :root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#0a121a;color:#e7f0f6}*{box-sizing:border-box}body{margin:0}
 a{color:#9fdceb}header{background:#10202d;border-bottom:1px solid #354c60;padding:1.1rem max(1rem,4vw);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem}
-.brand{color:inherit;text-decoration:none;font-weight:800;letter-spacing:.13em}nav{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.8rem}
+.brand{color:inherit;text-decoration:none;font-weight:800;letter-spacing:.13em}nav{display:flex;gap:.35rem;flex-wrap:wrap;font-size:.9rem}nav a{padding:.55rem .7rem;text-decoration:none;border-radius:6px}nav a:hover,nav a[aria-current="page"]{background:#234052;color:#fff}
 main{max-width:1120px;margin:auto;padding:2.3rem 1.2rem 5rem}h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 .4rem}h2{font-size:1.3rem}p{color:#bfd0dd;line-height:1.55}
 .note{border-left:3px solid #74b4be;background:#102330;padding:.85rem 1rem;line-height:1.5;margin:1rem 0}
 .search{display:flex;gap:.75rem;flex-wrap:wrap;margin:1.5rem 0}input,button{font:inherit;background:#172b3c;border:1px solid #658092;color:inherit;border-radius:8px;padding:.8rem}
-input{min-width:240px;flex:1}button{cursor:pointer}button:hover{background:#24445b}button:disabled{opacity:.55}
+input{min-width:min(240px,100%);flex:1}.search label{flex-basis:100%;font-weight:600}button{cursor:pointer}button:hover{background:#24445b}button:disabled{opacity:.55}
 #list,#originalList{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:.65rem}
 #originalList button{text-align:left;line-height:1.4}
 #originalList small{display:block;color:#bfd0dd}
@@ -26,35 +26,45 @@ input{min-width:240px;flex:1}button{cursor:pointer}button:hover{background:#2444
 .card{background:#152836;border:1px solid #365166;border-radius:9px;padding:.85rem;margin:.7rem 0;overflow-wrap:anywhere}
 .card strong{display:block}.card small{display:block;color:#a9c0d0;margin:.35rem 0}.card p{margin:.35rem 0}h3{font-size:1rem;margin:1.25rem 0 .3rem}
 .actions{display:flex;gap:.6rem;flex-wrap:wrap}.status{color:#a9cbdc;font-size:.88rem;min-height:1.2rem}
+details.pane>summary{cursor:pointer;font-weight:700;padding:.3rem 0;line-height:1.5}details.pane[open]>summary{margin-bottom:.8rem}details.pane>section>h2{margin-top:.3rem}.intro{max-width:46rem}.tool-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.6rem 1.5rem;padding-left:1.2rem}.profile-actions{margin-top:.8rem}.profile-actions summary{cursor:pointer;color:#9fdceb}.profile-actions .actions{margin-top:.7rem}#profile{margin:1.5rem 0 2rem}#profile h2{font-size:1.6rem}#list:empty{display:none}
 [hidden]{display:none!important}:focus-visible{outline:3px solid #90d8ed;outline-offset:3px}
 </style></head><body>
 <a href="#main-content" class="skip-link">Skip to content</a>
-<header><a class="brand" href="./index.html">KATOPTRON</a><nav aria-label="Primary">
-<a href="./index.html">CAMERA MAP</a><a href="./accountability.html">ACCOUNTABILITY</a> <a href="./agency-intelligence-hub.html">AGENCY INTELLIGENCE</a> <a href="./pilot-research.html">RESEARCH STARTER</a> <a href="./pilot-dossiers.html">STARTING DOSSIERS</a> <a href="./research-workspace.html">RESEARCH WORKSPACE</a>
-<a href="./government-watch.html">GOVERNMENT WATCH</a><a href="./agency-audit.html">ACCOUNTABILITY AUDIT</a><a href="./mn-alpr-audits.html">STATE AUDIT LIBRARY</a><a href="./original-acquisition.html">SOURCE COVERAGE</a><a href="./sharing-explorer.html">SHARING EXPLORER</a>
+<header><a class="brand" href="./index.html">KATOPTRON</a><nav aria-label="Main navigation">
+<a href="./index.html">Map</a><a href="./agency-xray.html" aria-current="page">Agencies</a><a href="./records.html#transparency">Transparency</a><a href="./research-workspace.html">Research</a>
 </nav></header>
-<main id="main-content"><h1>Agency X-Ray</h1>
-<p><a href="./agency-intelligence-hub.html">Explore nationwide government agency intelligence</a> · <a href="./research-workspace.html">Open private research workspace</a>.</p><p>One source-linked research profile for each locality in Katoptron's published evidence. Compare government maps, government decisions and separately sourced Flock vendor disclosures.</p>
-<div class="note"><strong>Evidence boundaries:</strong> A portal's camera count is <em>not</em> a count of confirmed individual map positions. Locality/name matching does not independently prove two agencies are the same operator. Absence of records is never evidence of no surveillance. This view never presents community OSM observations as agency-owned cameras.</div>
-<section class="pane" aria-labelledby="agencyHTMLHeading">
-<h2 id="agencyHTMLHeading">Additional original municipal agency statements · 11 states</h2>
-<p>These sources are independent, source-hash-checked <strong>municipal HTML publications</strong>, not page-reviewed policy PDFs or proof that Flock equipment is operating today. Source dates and discontinued-program statements are preserved. <a href="./agency-evidence-conversion.html">Compare originals, retention claims, nonrenewals, source-linked map diagrams and actionable review holds</a>.</p>
-<p id="municipalSourceStatus" role="status" aria-live="polite">Checking 11 municipal government source receipts…</p>
-<div id="municipalSourceCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.75rem"></div>
+<main id="main-content" tabindex="-1"><h1>Agencies</h1>
+<p class="intro">Search a place to see what published records show about surveillance, spending and policy—and which questions remain unanswered.</p>
+<div class="note"><strong>Missing information matters.</strong> Camera positions, vendor counts and government records describe different things. An absent record leaves a question open. <a href="./records.html#transparency">See the barriers to public access</a>.</div>
+<div class="search"><label for="query">Find a city, county or state</label>
+<input id="query" type="search" maxlength="120" autocomplete="off" placeholder="Try Folsom, Menifee, California or AZ">
+<button id="clear" type="button">Clear</button></div>
+<p class="status" id="status" role="status" aria-live="polite">Loading source-qualified public records…</p>
+<div id="list" aria-label="Localities with published evidence"></div>
+<section id="profile" hidden aria-label="Selected locality source dossier">
+<h2 id="profileTitle"></h2>
+<p id="profileDetail"></p>
+<div class="actions"><a id="saveCase" href="./research-workspace.html">Save private research case</a><a id="brief" href="./agency-brief.html">Print evidence brief</a><button type="button" id="follow">Follow in Government Watch</button></div>
+<details class="profile-actions"><summary>More actions</summary><div class="actions"><a id="permalink" href="#">Profile link</a><a id="audit" href="./agency-audit.html">Draft a records investigation</a><a id="timelineLink" href="./agency-timeline.html">View dated timeline</a></div></details>
+<section class="pane" aria-label="Source-linked investigation overview"><h3>What the records show</h3><p>A place can include several agencies. Proposals and contract amounts do not establish payments.</p><div class="grid" id="profileQuickScan"></div></section><h3>What is still missing</h3><div id="gaps"></div>
+<h3>Limits of this profile</h3><p id="unknowns"></p>
+<details class="pane" id="profileSources"><summary>Sources and evidence details</summary>
+<div class="grid" id="metrics"></div>
+<h3>Exact government-source research for this locality</h3><div id="newExactGovSources"></div>
+<p class="muted">Historical records and supplemental sources retain their dates and review status.</p>
+<h3>Government program disclosures</h3><div id="programs"></div>
+<h3>Government actions and documented decisions</h3><div id="events"></div>
+<h3>Direct Flock portal disclosures and retention history</h3><div id="portals"></div>
+<h3>Original government and Flock-hosted sharing evidence</h3><div id="originalSharing"></div>
+<h3>Corroborated portal identities</h3><div id="identityMatches"></div>
+<h3>Licensed secondary agency disclosures</h3><div id="secondary"></div>
+<h3>Source-documented contract spending</h3><div id="spending"></div>
+<h3>Map evidence and provenance</h3><div id="mapEvidence"></div>
+</details>
 </section>
-<section class="pane" id="governmentDocket" aria-labelledby="governmentDocketHeading">
-<h2 id="governmentDocketHeading">New original-government research dossiers · exact agencies</h2>
-<p>Official government records covering source-stated contract amounts, council decisions, historical policy text and outstanding questions. <strong>A proposal is not an enacted contract; a historical Sheriff's policy is not current Flock policy.</strong> These 53 separately sourced original-government research records are separate from 25 individually page-reviewed original PDFs and add no camera locations.</p>
-<p><a href="./government-evidence.html">Open searchable government evidence and original-source status comparison</a>.</p>
-<div class="search"><label for="governmentDocketSearch">Find government source evidence</label>
-<input id="governmentDocketSearch" type="search" maxlength="140" placeholder="Sacramento, spending, El Paso, policy, Cleveland"></div>
-<p id="governmentDocketStatus" class="status" role="status">Loading government original source docket…</p>
-<div id="governmentDocketCards" class="grid" aria-label="Source-linked government research evidence"></div>
-</section>
-<section class="pane" id="verifiedOriginals" aria-labelledby="verifiedOriginalsHeading">
-<h2 id="verifiedOriginalsHeading">Verified original-government agency dossiers</h2>
-<p>Search the separately source-page-reviewed agency library. Unlike locality groupings, each record has an explicitly identified government agency, original PDF hashes and page citations. <strong>A signed contract, published policy or draft is not live camera verification, a complete agency census or proof of actual database access.</strong></p>
-<p><a href="./agency-compare.html">Compare original government evidence across two or three agencies</a>. Side-by-side page citations retain individual source dates and distinguish unknowns from findings. <a href="./policy-history.html">Inspect policy versions, drafts and proposals</a> · <a href="./nationwide-policy.html">Browse nationwide agency evidence gaps</a> · <a href="./agency-evidence-conversion.html">Compare 11 additional original-government Flock disclosures and source review backlog</a> · <a href="./robbinsdale-audit.html">Examine Robbinsdale's independent 2025 Flock audit and 2026 retention statements</a>.</p>
+<details class="pane" id="verifiedOriginals">
+<summary id="verifiedOriginalsHeading">Reviewed agency documents</summary>
+<p>Search exact agencies with original PDF sources and page citations. A contract, policy or draft is not live camera verification. <a href="./agency-compare.html">Compare agencies</a>.</p>
 <div class="search"><label for="originalSearch">Find an agency with individually reviewed originals</label>
 <input id="originalSearch" type="search" maxlength="100" autocomplete="off" placeholder="Oklahoma City, Dakota County, Providence, Arlington, Federal Way, Moline">
 <button id="originalClear" type="button">Clear agency</button></div>
@@ -66,8 +76,8 @@ input{min-width:240px;flex:1}button{cursor:pointer}button:hover{background:#2444
 <p id="originalSummary"></p>
 <div class="grid" id="originalMetrics"></div><h3>Agency decision brief: evidence and unknowns</h3><div class="grid" id="originalQuickScan"></div>
 <section id="investigationSummary" aria-label="Unified source-backed agency intelligence" hidden>
- <h3>Agency X-Ray 2.0 · One-page investigation</h3>
- <p>The source-linked overview groups written decisions, contracts, policies, documented access, oversight and specific evidence gaps. An exact agency is never assumed to operate every camera in the surrounding locality.</p>
+ <h3>Investigation overview</h3>
+ <p>Written findings and unresolved questions for this agency. Nearby cameras are not automatically attributed to it.</p>
  <p id="intelligenceStatus" class="status"></p>
  <div class="actions"><a id="investigationExport" href="./agency-investigation.html">Print source-cited investigation with timeline and gaps</a>
  <a id="investigationCompare" href="./agency-compare.html">Compare with another verified agency</a> <a id="investigationRecords" href="./agency-investigation.html">Create editable, source-backed records request</a></div>
@@ -78,30 +88,37 @@ input{min-width:240px;flex:1}button{cursor:pointer}button:hover{background:#2444
 <div id="originalDocuments"></div>
 <p class="muted" id="originalLimits"></p>
 </section>
-</section>
-<div class="search"><label for="query">Find a city, county or state</label>
-<input id="query" type="search" maxlength="120" autocomplete="off" placeholder="Try Folsom, Menifee, California or AZ">
-<button id="clear" type="button">Clear</button></div>
-<p class="status" id="status" role="status" aria-live="polite">Loading source-qualified public records…</p>
-<div id="list" aria-label="Localities with published evidence"></div>
-<section id="profile" hidden aria-label="Selected locality source dossier">
-<h2 id="profileTitle"></h2>
-<p id="profileDetail"></p><div class="actions"><button type="button" id="follow">Follow in Government Watch</button><a id="permalink" href="#">Copyable profile link</a><a id="brief" href="./agency-brief.html">Create printable evidence brief</a><a id="audit" href="./agency-audit.html">Generate editable public-records investigation</a><a id="saveCase" href="./research-workspace.html">Save private research case</a><a id="timelineLink" href="./agency-timeline.html">View dated accountability timeline</a></div>
-<section class="pane" aria-label="Source-linked investigation overview"><h3>Decision brief: spending, contracts, policies, changes, questions</h3><p>Figures summarize sourced locality records, not necessarily one agency. Contract proposals are not paid expenditure.</p><div class="grid" id="profileQuickScan"></div></section><div class="grid" id="metrics"></div>
-<h3>Exact government-source research for this locality</h3><div id="newExactGovSources"></div>
-<p class="muted">Newly indexed historical government records are not automatic government change alerts. Supplemental docket entries are separate from individually page-reviewed agency dossiers.</p>
-<h3>Government program disclosures</h3><div id="programs"></div>
-<h3>Government actions and documented decisions</h3><div id="events"></div>
-<h3>Direct Flock portal disclosures and retention history</h3><div id="portals"></div>
-<h3>Original government and Flock-hosted sharing evidence</h3><div id="originalSharing"></div>
-<h3>Corroborated portal identities</h3><div id="identityMatches"></div>
-<h3>Licensed secondary agency disclosures</h3><div id="secondary"></div>
-<h3>Source-documented contract spending</h3><div id="spending"></div>
-<h3>Disclosure gaps</h3><div id="gaps"></div>
-<h3>Map evidence and provenance</h3><div id="mapEvidence"></div>
-<h3>What this profile cannot establish</h3><p id="unknowns"></p>
-</section>
-<p class="status">Evidence sources: published Katoptron records, original government links, and separately source-dated Flock vendor reports. For sharing access, inspect the <a href="./sharing-explorer.html">documented access explorer</a>.</p>
+</details>
+<details class="pane" id="municipalSources">
+<summary id="agencyHTMLHeading">Municipal statements · 11 states</summary>
+<p>Dated municipal publications include retention claims and discontinued programs. They do not confirm current camera operation. <a href="./agency-evidence-conversion.html">Inspect source review and comparisons</a>.</p>
+<p id="municipalSourceStatus" role="status" aria-live="polite">Checking 11 municipal government source receipts…</p>
+<div id="municipalSourceCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:.75rem"></div>
+</details>
+<details class="pane" id="governmentDocket">
+<summary id="governmentDocketHeading">Government decisions, contracts and policies</summary>
+<p>Source-dated records identify proposals, decisions and historical policies separately. These supplemental records add no camera locations. <a href="./government-evidence.html">Search government evidence and source status</a>.</p>
+<div class="search"><label for="governmentDocketSearch">Find government source evidence</label>
+<input id="governmentDocketSearch" type="search" maxlength="140" placeholder="Sacramento, spending, El Paso, policy, Cleveland"></div>
+<p id="governmentDocketStatus" class="status" role="status">Loading government original source docket…</p>
+<div id="governmentDocketCards" class="grid" aria-label="Source-linked government research evidence"></div>
+</details>
+<details class="pane" id="researchTools"><summary>More research tools</summary>
+<ul class="tool-links">
+<li><a href="./agency-intelligence-hub.html">Agency intelligence</a></li>
+<li><a href="./pilot-research.html">Research starter</a></li>
+<li><a href="./pilot-dossiers.html">Starting dossiers</a></li>
+<li><a href="./government-watch.html">Government Watch</a></li>
+<li><a href="./accountability.html">Accountability overview</a></li>
+<li><a href="./agency-audit.html">Records investigation</a></li>
+<li><a href="./mn-alpr-audits.html">State audit library</a></li>
+<li><a href="./original-acquisition.html">Source coverage</a></li>
+<li><a href="./sharing-explorer.html">Documented sharing access</a></li>
+<li><a href="./policy-history.html">Policy versions and drafts</a></li>
+<li><a href="./nationwide-policy.html">Nationwide policy gaps</a></li>
+<li><a href="./robbinsdale-audit.html">Robbinsdale audit</a></li>
+</ul></details>
+<p class="status">Sources are dated government publications and separately identified vendor reports. Missing evidence is not evidence of no surveillance.</p>
 </main><script src="./config.js"></script><script src="./agency-intelligence.js"></script>
 <script src="./okc-original-contracts.js"></script>
 <script src="./nebraska-original-aggregate.js"></script>
@@ -118,6 +135,18 @@ input{min-width:240px;flex:1}button{cursor:pointer}button:hover{background:#2444
 'use strict';
 const API=window.KatoptronIntelligence,$=id=>document.getElementById(id);
 let groups=[],selected=null,originalIndex=null,originalSelection=null,governmentDocket=null;
+function revealSection(element){
+ for(let current=element;current;current=current.parentElement){
+  if(current.tagName==='DETAILS')current.open=true;
+ }
+}
+function revealHashTarget(){
+ let id;
+ try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+ const target=$(id);if(target)revealSection(target);
+}
+window.addEventListener('hashchange',revealHashTarget);
+revealHashTarget();
 const ORIGINAL_SOURCE_PATHS={
  okc:'./data/verified-okc-2026-original-flock-contract-review.json',
  ne:'./data/verified-nebraska-original-aggregate-reports.json',
@@ -234,6 +263,7 @@ function renderInvestigation(r){
 }
 function selectOriginal(r){
  originalSelection=r;$('originalDossier').hidden=false;
+ revealSection($('originalDossier'));
  $('originalTitle').textContent=r.label+' · '+r.state;
  $('originalSummary').textContent='Exactly identified source publisher: '+r.agency+
   '. Evidence type: '+r.tier.replaceAll('_',' ')+
@@ -364,8 +394,9 @@ fetch('./data/qualified-original-government-docket-2026-10-29.json',{cache:'no-s
 
 function renderList(){
  const q=$('query').value.trim().toLowerCase();
- const result=groups.filter(g=>g.label.toLowerCase().includes(q)||
-     [...g.matchedLabels].some(s=>s.toLowerCase().includes(q))).slice(0,80);
+ const matches=groups.filter(g=>g.label.toLowerCase().includes(q)||
+     [...g.matchedLabels].some(s=>s.toLowerCase().includes(q)));
+ const result=matches.slice(0,q?80:8);
  $('list').replaceChildren();
  for(const g of result){
   const button=node('button',g.label);button.type='button';
@@ -375,12 +406,18 @@ function renderList(){
   button.addEventListener('click',()=>select(g));
   $('list').append(button);
  }
+ if(!result.length){
+  const empty=node('p','No matching locality is indexed. This leaves an evidence gap; it does not establish that surveillance is absent. ');
+  const link=node('a','See the public-access barriers');link.href='./records.html#transparency';
+  empty.append(link);$('list').append(empty);
+ }
  $('status').textContent=groups.length+' source-backed localities indexed; '+
-   result.length+' shown'+(groups.length>80&&!q?' (enter a city to narrow the list)':'')+
-   '. All categories are separate evidence, not additive installed cameras.';
+   result.length+' shown'+(matches.length>result.length?' (search more specifically to narrow the list)':'')+
+   '. Source counts do not add up to an installed-camera total.';
 }
 function select(group){
  selected=group;$('profile').hidden=false;
+ revealSection($('profile'));
  renderExactGovSources(group.key);renderLocalityOverview(group);
  $('profileTitle').textContent=group.label;
  $('profileDetail').textContent='Published source evidence grouped by locality name. One place can have multiple agencies; this grouping does not establish record ownership or an active deployment.';

@@ -14,6 +14,8 @@ const {chromium}=require('playwright');
   await page.locator('#query').fill('Folsom');
   await page.locator('#list button').first().click();
   assert.ok((await page.locator('#profileTitle').textContent()).includes('Folsom'));
+  await page.locator('#profileSources > summary').click();
+  assert.equal(await page.locator('#metrics').isVisible(),true);
   const metrics=await page.locator('#metrics').textContent();
   assert.ok(metrics.includes('Government source-mapped positions'));
   assert.ok(metrics.includes('Flock vendor snapshots'));

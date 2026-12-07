@@ -7,13 +7,46 @@ const {chromium}=require('playwright');
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const base=process.env.KATOPTRON_SMOKE_BASE||'http://127.0.0.1:8765/';
+  // Keep locality UI checks deterministic; the original-document checks below
+  // still load the repository's reviewed government manifests unchanged.
+  const localityFixtures=['Folsom','Anaheim','Bakersfield','Carlsbad','Davis',
+   'Elk Grove','Fremont','Irvine','Napa','Oakland'].map(city=>({
+    jurisdiction_label:city+', CA',event_type:'published_policy',
+    title:'Locality navigation test fixture',summary:'Synthetic UI test record',
+    event_date:'2026-01-01',source_url:'https://example.gov/source'
+   }));
+  await page.route(/\/rest\/v1\//,route=>{
+   const table=new URL(route.request().url()).pathname.split('/').pop();
+   return route.fulfill({status:200,contentType:'application/json',
+    headers:{'access-control-allow-origin':'*'},
+    body:JSON.stringify(table==='flock_accountability_events'?localityFixtures:[])});
+  });
   const res=await page.goto(new URL('agency-xray.html',base).href,{waitUntil:'domcontentloaded',timeout:25000});
   assert.equal(res.status(),200);
+  await page.waitForFunction(()=>document.querySelector('#status')?.textContent?.includes('10 source-backed localities indexed'));
+  assert.equal(await page.locator('#query').isVisible(),true);
+  assert.equal(await page.locator('#list button').count(),8);
+  assert.equal(await page.locator('#verifiedOriginals').evaluate(e=>e.open),false);
+  assert.equal(await page.locator('#governmentDocket').evaluate(e=>e.open),false);
+  assert.equal(await page.locator('#municipalSources').evaluate(e=>e.open),false);
+  assert.ok(await page.locator('#profile').evaluate(e=>Boolean(
+   e.compareDocumentPosition(document.querySelector('#verifiedOriginals'))&Node.DOCUMENT_POSITION_FOLLOWING)),
+   'Locality profiles must precede the specialist source collections');
+  await page.locator('#query').fill('Folsom');
+  await page.locator('#list button').click();
+  assert.equal(await page.locator('#profile').isVisible(),true);
+  assert.equal(await page.locator('#gaps').isVisible(),true);
+  assert.equal(await page.locator('#profileSources').evaluate(e=>e.open),false);
+  assert.match(await page.locator('#profileTitle').textContent(),/Folsom/);
+  await page.locator('#query').fill('No such locality');
+  assert.match(await page.locator('#list').textContent(),/does not establish that surveillance is absent/);
+  await page.locator('#clear').click();
   await page.waitForFunction(()=>document.querySelector('#originalStatus')?.textContent?.includes('18 source-identified agency dossiers'),
    null,{timeout:18000});
   assert.equal(await page.locator('#originalList button').count(),18);
   assert.match(await page.locator('#originalStatus').textContent(),/25 original-page-reviewed documents/);
   assert.match(await page.locator('#verifiedOriginals').textContent(),/not live camera verification/);
+  await page.locator('#verifiedOriginals > summary').click();
   await page.locator('#originalSearch').fill('Oklahoma City');
   assert.equal(await page.locator('#originalList button').count(),1);
   await page.locator('#originalList button').first().click();
@@ -92,7 +125,21 @@ const {chromium}=require('playwright');
   assert.equal(errors.length,0,errors.join('; '));
   await page.goto(new URL('agency-xray.html?original=moline-police-il',base).href,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelector('#originalTitle')?.textContent?.includes('Moline Police Department'),null,{timeout:18000});
+  assert.equal(await page.locator('#verifiedOriginals').evaluate(e=>e.open),true);
+  assert.equal(await page.locator('#originalDossier').isVisible(),true);
   assert.equal(await page.locator('#originalDocuments article').count(),2);
-  console.log('AGENCY X-RAY ORIGINAL DOSSIERS CHROMIUM PASS: 18 independently typed agency profiles, 25 sources, historical/proposed/other policy tiers and source links');
+  await page.goto(new URL('agency-xray.html?place=folsom%7CCA#portals',base).href,{waitUntil:'domcontentloaded'});
+  await page.locator('#profile:not([hidden])').waitFor();
+  assert.match(await page.locator('#profileTitle').textContent(),/Folsom/);
+  assert.equal(await page.locator('#profileSources').evaluate(e=>e.open),true);
+  assert.equal(await page.locator('#portals').isVisible(),true);
+  await page.goto(new URL('agency-xray.html#governmentDocketSearch',base).href,{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('#governmentDocketSearch').isVisible(),true);
+  await page.evaluate(()=>{location.hash='#originalSearch';});
+  await page.locator('#originalSearch').waitFor({state:'visible'});
+  assert.equal(await page.locator('#verifiedOriginals').evaluate(e=>e.open),true);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+3),false);
+  assert.deepEqual(errors,[]);
+  console.log('AGENCY X-RAY ORIGINAL DOSSIERS CHROMIUM PASS: locality-first search, visible evidence gaps, collapsed collections, direct-link and hash expansion; 18 independently typed agency profiles, 25 sources, historical/proposed/other policy tiers and source links');
  }finally{await browser.close();}
 })().catch(e=>{console.error('AGENCY X-RAY ORIGINAL DOSSIERS FAILED',e);process.exit(1);});

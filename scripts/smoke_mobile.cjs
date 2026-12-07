@@ -13,6 +13,15 @@ const assert=require('node:assert/strict');
       {waitUntil:'domcontentloaded',timeout:45000});
     await page.waitForFunction(()=>document.querySelector('#coverageSpinner')?.textContent==='Live data',
       {timeout:30000});
+    assert.equal(await page.evaluate(()=>{
+      const layers=document.querySelector('.map-layers');
+      const map=document.querySelector('.map-panel');
+      const tools=document.querySelector('#mapOptions');
+      return Boolean((layers.compareDocumentPosition(map)&Node.DOCUMENT_POSITION_FOLLOWING) &&
+        (map.compareDocumentPosition(tools)&Node.DOCUMENT_POSITION_FOLLOWING));
+    }),true,'Mobile reading and keyboard order must follow layers, map, then extra tools');
+    assert.equal(await page.locator('.tool-details[open]').count(),0,
+      'Advanced tools should be closed on the first mobile screen');
     const shortcut=page.locator('.mobile-map-link');
     assert.equal(await shortcut.isVisible(),true,
       'Mobile page needs a map shortcut above the long source index');
@@ -33,6 +42,7 @@ const assert=require('node:assert/strict');
       'Mobile page must not force horizontal scrolling: '+JSON.stringify(base));
     assert.equal(await page.locator('#hypothetical').isChecked(),false,
       'Fictional observations must be opt-in on mobile too');
+    await page.locator('#mapOptions > summary').click();
     await page.locator('#viewPeoria').click();
     await page.waitForFunction(()=>Number(document.querySelector('#exactCount')?.textContent)>=74,
       {timeout:25000});
@@ -45,6 +55,7 @@ const assert=require('node:assert/strict');
     await page.locator('#mapSearchForm button').click();
     await page.waitForFunction(()=>document.querySelector('#mapSearchStatus')?.textContent?.includes('Map centered'),
       {timeout:9000});
+    await page.locator('#routeTools > summary').click();
     await page.locator('#from').fill('33.65,-112.3');
     await page.locator('#to').fill('33.68,-112.28');
     assert.equal(await page.locator('#from').inputValue(),'33.65,-112.3');

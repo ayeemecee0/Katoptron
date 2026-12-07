@@ -1,0 +1,74 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'..'),data=JSON.parse(fs.readFileSync(path.join(root,'data/government-request-outcomes.json'),'utf8'));
+const base=process.env.KATOPTRON_SMOKE_BASE||'http://127.0.0.1:8765/';
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ try{
+  const context=await browser.newContext(),page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  // Prove that reviewed email outcomes survive a separate live evidence-feed outage.
+  await context.route('**/rest/v1/**',route=>route.fulfill({status:503,body:'Temporarily unavailable'}));
+  for(const width of [1365,390]){
+   await page.setViewportSize({width,height:900});
+   const response=await page.goto(new URL('records.html#transparency',base).href,{waitUntil:'domcontentloaded'});
+   assert.equal(response.status(),200);
+   await page.waitForFunction(()=>document.querySelectorAll('.request-card').length===10);
+   assert.equal(await page.locator('#requestsReviewed').textContent(),'10');
+   assert.equal(await page.locator('#repliesReviewed').textContent(),'8');
+   assert.equal(await page.locator('#recordsReviewed').textContent(),'1');
+   assert.equal(await page.locator('#accessBarriers').textContent(),'6');
+   assert.equal(await page.locator('.request-detail[open]').count(),0);
+   await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Unable to load'));
+   await page.locator('#query').fill('Some agency');
+   assert.match(await page.locator('#status').textContent(),/Unable to load/,'Filtering after an outage must not turn missing data into zero results');
+   await page.locator('#requestFilter').selectOption('records');
+   assert.equal(await page.locator('.request-card').count(),1);
+   const policy=page.locator('.request-card');
+   assert.match(await policy.textContent(),/Lafayette/);
+   await policy.locator('summary').click();
+   assert.match(await policy.locator('.document-receipt').textContent(),/30-day/);
+   assert.match(await policy.locator('.document-receipt').textContent(),/4fa1291bd10dccf28531975ab2dc8209ac6547c459cc5bdfcdd548cb345f7aab/);
+   assert.match(await policy.locator('.document-receipt').textContent(),/December 7, 2026/);
+   assert.ok(await policy.getByRole('link',{name:'Open public source document'}).isVisible());
+   await page.locator('#requestFilter').selectOption('all');
+   await page.locator('#requestSearch').fill('Michigan');
+   assert.equal(await page.locator('.request-card').count(),1);
+   await page.locator('.request-card summary').click();
+   assert.match(await page.locator('.document-receipt').textContent(),/administrative|procedural/i);
+   assert.match(await page.locator('.request-card').textContent(),/does not|no requested/i);
+   await page.locator('#requestSearch').fill('No matching agency');
+   assert.match(await page.locator('#requestStatus').textContent(),/^0 of 10/);
+   await page.evaluate(()=>{location.hash='request-new-york-dcjs-lpr-model-policy-2026';});
+   await page.waitForFunction(()=>document.querySelector('#request-new-york-dcjs-lpr-model-policy-2026 details')?.open);
+   assert.match(await page.locator('#request-new-york-dcjs-lpr-model-policy-2026').textContent(),/March 2021/);
+   await page.locator('#requestFilter').selectOption('barriers');
+   assert.equal(await page.locator('.request-card').count(),6);
+   assert.equal(await page.locator('nav[aria-label="Main navigation"] a').count(),4);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal overflow');
+   await page.locator('#requestFilter').selectOption('all');
+   await page.evaluate(()=>window.scrollTo(0,0));
+   fs.mkdirSync(path.join(root,'artifacts'),{recursive:true});
+   await page.screenshot({path:path.join(root,'artifacts',`transparency-${width}.png`),fullPage:true});
+  }
+  const fail=await context.newPage();
+  await fail.route('**/data/government-request-outcomes.json',route=>route.fulfill({status:503,body:'Unavailable'}));
+  await fail.goto(new URL('records.html',base).href);
+  await fail.waitForFunction(()=>document.querySelector('#requestStatus').textContent.includes('outcomes are unknown'));
+  assert.equal(await fail.locator('#requestsReviewed').textContent(),'—','Unavailable is not a zero');
+  assert.equal(await fail.locator('.request-card').count(),0);
+  await fail.close();
+  const injection=await context.newPage(),modified=structuredClone(data);
+  modified.requests[0].response_summary='<img src=x onerror="window.injected=true">';
+  await injection.route('**/data/government-request-outcomes.json',route=>route.fulfill({json:modified}));
+  await injection.goto(new URL('records.html',base).href);
+  await injection.waitForFunction(()=>document.querySelectorAll('.request-card').length===10);
+  assert.equal(await injection.locator('#transparencyRequests img').count(),0);
+  assert.ok((await injection.locator('#transparencyRequests').textContent()).includes('<img'));
+  assert.equal(await injection.evaluate(()=>Boolean(window.injected)),false);
+  await injection.close();
+  assert.deepEqual(errors,[]);
+  console.log('TRANSPARENCY_BROWSER_PASS: mobile/desktop outcomes, actual disclosure clicks, filters, hashes, offline independence and safe text rendering');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exit(1);});

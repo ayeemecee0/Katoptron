@@ -53,3 +53,127 @@
 
 /* Paragraph links must be distinguishable without relying on color alone. */
 main p a, main .footnote a {text-decoration:underline;text-underline-offset:.16em}
+
+/* Public map: a small set of visible choices, with specialist controls on demand.
+   Scope to this page because the map stylesheet is also used by older views. */
+.map-home .masthead{height:76px;gap:28px}
+.map-home .brand{min-width:0}
+.map-home .brand strong{font-size:17px;letter-spacing:2.3px}
+.map-home .brand small{font-size:10px;letter-spacing:.2px}
+.map-home .logo-mark{font-size:34px}
+.map-home .masthead nav{justify-content:flex-end;gap:12px;overflow:visible}
+.map-home .masthead nav a{font-size:13px;letter-spacing:0;font-weight:650;padding:11px 14px;border-radius:6px}
+.map-home .masthead nav a.current{background:#17362f;color:#92e8cd}
+.map-home .masthead nav a:hover{background:#162632;text-decoration:none;color:#e0f4f4}
+.map-home .phase{font-size:9px;padding:7px 9px}
+.map-home .workspace{grid-template-columns:360px minmax(0,1fr);min-height:calc(100vh - 76px)}
+.map-home .sidebar{max-height:calc(100vh - 76px);scrollbar-width:thin;scrollbar-color:#37505f #101a25}
+.map-home .sidebar-top{padding:26px 25px 22px;background:linear-gradient(145deg,#18352f 0%,#101a25 80%)}
+.map-home .sidebar h1{font-size:31px;line-height:1.13;letter-spacing:-.8px;margin:12px 0}
+.map-home .sidebar h1 em{color:#80d6bd}
+.map-home .sidebar .map-intro{font-size:14px;line-height:1.55;color:#c1d3dd}
+.map-home .map-search{margin-top:22px!important}
+.map-home .map-search label{font-size:12px;letter-spacing:0;color:#d2e2e7;font-weight:650}
+.map-home .map-search .search-row{gap:7px}
+.map-home .map-search .search-row input{padding:12px 10px;font-size:13px}
+.map-home .map-search .search-row button{padding:9px 15px;background:#64d2b3;color:#092820;border-color:#64d2b3;font-weight:750;min-height:44px}
+.map-home .map-search .search-row button:hover{background:#8be4cb}
+.map-home .transparency-callout{margin-top:19px;border-left:3px solid #bcd2ad;padding:1px 0 1px 13px}
+.map-home .transparency-callout strong{font-size:13px;color:#e0ecdb}
+.map-home .transparency-callout p{font-size:12px;line-height:1.55;margin-top:6px;color:#b5c8cf}
+.map-home .transparency-callout>a{display:inline-block;font-size:12px;font-weight:650;color:#9ce0cc;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
+.map-home .sidebar-section{padding:20px 25px}
+.map-home .map-layers .section-heading{margin-bottom:12px}
+.map-home .section-heading h2{font-size:14px;font-weight:650}
+.map-home .layer-choice{display:grid;grid-template-columns:15px 9px minmax(0,1fr) auto;gap:8px;margin:0;padding:12px 0;border-top:1px solid #253c48;align-items:center}
+.map-home .layer-choice:first-of-type{border-top:0}
+.map-home .layer-choice input{width:15px;height:15px;margin:0}
+.map-home .layer-choice .dot{width:9px;height:9px}
+.map-home .layer-choice strong{display:block;font-size:13px;font-weight:650;color:#e2eeee}
+.map-home .layer-choice small{display:block;font-size:10px;line-height:1.5;color:#9bb1bf;margin-top:3px}
+.map-home .layer-count{font-size:13px;font-variant-numeric:tabular-nums;font-weight:700;color:#c7dedf}
+.map-home .layer-note{margin-top:8px}
+.map-home #coverageStatus{margin-top:7px}
+.map-home .tool-section{padding:0}
+.map-home .tool-details>summary{padding:17px 25px;font-size:13px;font-weight:650;line-height:1.5;color:#cbdee4;min-height:54px}
+.map-home .tool-details>summary:hover{background:#142630;color:#e1f5ee}
+.map-home .tool-details>summary::marker{color:#6a9d90}
+.map-home .tool-details[open]>summary{color:#94e0c8}
+.map-home .details-body{padding:0 25px 22px}
+.map-home .details-body h2{font-size:14px;font-weight:650}
+.map-home .details-body .section-heading{margin-top:4px}
+.map-home .secondary-details{margin-top:17px;padding-top:13px;border-top:1px solid #29414d}
+.map-home .secondary-details>summary{font-size:12px;line-height:1.5;color:#bcd2d9}
+.map-home .location-shortcuts{display:grid;gap:8px;margin-top:12px}
+.map-home .location-shortcuts .text-button{margin:0;text-align:left;min-height:30px}
+.map-home .stats>div{padding:11px 9px}
+.map-home .stats strong{font-size:20px}
+.map-home .specialist-links{max-height:none}
+.map-home .specialist-links li{padding:8px 0}
+.map-home .specialist-links a{font-size:12px}
+.map-home .simulation-section{margin-top:20px;padding-top:16px;border-top:1px solid #29414d}
+.map-home .map-toolbar{min-height:65px;height:auto;padding:16px 22px}
+.map-home .map-toolbar strong{font-size:14px;letter-spacing:0;font-weight:650}
+.map-home .map-toolbar small{font-size:11px;line-height:1.45}
+.map-home .map-actions button{min-height:36px}
+.map-home .map-keyboard-help{font-size:10px;color:#9cb3c2;line-height:1.5;padding:8px 22px;margin:0;background:#0c1820}
+.map-home #map{height:calc(100vh - 257px);min-height:435px;max-height:850px}
+.map-home .legend{gap:14px;padding:11px 22px;align-items:flex-start}
+.map-home .legend span{font-size:10px;min-height:20px;line-height:1.5}
+.map-home .legend-more{margin-left:auto;max-width:100%}
+.map-home .legend-more summary{font-size:10px;color:#b7cdd5;min-height:28px}
+.map-home .legend-more>div{display:grid;gap:8px;margin:10px 0 0}
+.map-home .timeline{padding:0 22px;background:#101d27;border-top:1px solid #293d48}
+.map-home .timeline>summary{padding:15px 0;font-size:13px;color:#bbd2d9;font-weight:650;list-style:disclosure-closed;display:list-item}
+.map-home .timeline[open]>summary{list-style:disclosure-open}
+.map-home .timeline-heading>span:first-child{font-size:13px;border:0;padding:0;letter-spacing:0;color:inherit}
+.map-home .timeline-heading>span:last-child{float:right;font-size:9px;border:0;padding:1px 0;font-weight:500;letter-spacing:.2px}
+.map-home .timeline>p{font-size:12px;margin:0 0 12px}
+.map-home .timeline[open]{padding-bottom:15px}
+.map-home footer{gap:14px;flex-wrap:wrap;font-size:10px;padding:16px 25px}
+.map-home footer>span:first-child{color:#b9d0d9}
+.map-home footer>span:nth-child(2){max-width:460px}
+@media(max-width:1100px){
+ .map-home .masthead{padding:0 22px;gap:20px}
+ .map-home .masthead nav{gap:3px}
+ .map-home .masthead nav a{padding:10px 11px}
+ .map-home .workspace{grid-template-columns:330px minmax(0,1fr)}
+ .map-home .sidebar-top,.map-home .sidebar-section{padding-left:20px;padding-right:20px}
+ .map-home .tool-section{padding:0}
+ .map-home .tool-details>summary{padding-left:20px;padding-right:20px}
+ .map-home .details-body{padding-left:20px;padding-right:20px}
+ .map-home .map-toolbar{padding:14px 18px;gap:12px;flex-wrap:wrap}
+ .map-home .legend-more{margin-left:0}
+}
+@media(max-width:810px){
+ .map-home .masthead{height:auto;min-height:0;padding:14px 18px 8px;gap:8px}
+ .map-home .brand small{font-size:9px}
+ .map-home .masthead nav{width:100%;justify-content:space-between;flex-wrap:wrap;gap:3px;padding:5px 0;overflow:visible}
+ .map-home .masthead nav a{font-size:12px;letter-spacing:0;padding:9px 10px;min-height:40px;flex-shrink:1}
+ .map-home .workspace{display:flex;flex-direction:column}
+ .map-home .sidebar{display:contents}
+ .map-home .sidebar-top{order:0;padding:23px 20px 19px}
+ .map-home .sidebar h1{font-size:30px}
+ .map-home .map-layers{order:1;padding:16px 20px;background:#101a25}
+ .map-home .map-panel{order:2}
+ .map-home .tool-section{order:3;background:#101a25}
+ .map-home .map-search{margin-top:17px!important}
+ .map-home .transparency-callout{margin-top:17px}
+ .map-home .mobile-map-link{padding:8px 0;min-height:34px;margin-top:12px;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:#a7ddce}
+ .map-home .map-toolbar{padding:14px 18px;gap:9px}
+ .map-home .map-actions{width:100%;justify-content:space-between}
+ .map-home .map-keyboard-help{padding:7px 18px}
+ .map-home #map{height:57vh;min-height:330px;max-height:620px}
+ .map-home .legend{padding:11px 18px;gap:7px 15px}
+ .map-home .legend-more{margin-left:0}
+ .map-home .timeline{padding-left:18px;padding-right:18px}
+ .map-home .details-body{padding:0 20px 20px}
+ .map-home footer{padding:18px 20px;gap:10px}
+}
+@media(max-width:370px){
+ .map-home .masthead{padding-left:12px;padding-right:12px}
+ .map-home .masthead nav a{font-size:11px;padding:8px 7px}
+ .map-home .layer-choice{grid-template-columns:14px 8px minmax(0,1fr) auto;gap:6px}
+ .map-home .layer-choice strong,.map-home .layer-count{font-size:12px}
+ .map-home .timeline-heading>span:last-child{float:none;margin-left:10px}
+}
